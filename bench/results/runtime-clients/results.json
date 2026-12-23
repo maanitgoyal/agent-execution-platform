@@ -1,0 +1,437 @@
+{
+  "recorded_at": "2026-12-23T21:07:32+1100",
+  "python": "3.12.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 22,
+  "workload": "query_database blocking I/O, no model inference",
+  "server_options": [
+    "--tool-set",
+    "full",
+    "--max-connections",
+    "512",
+    "--max-queue",
+    "4096",
+    "--max-concurrent",
+    "128",
+    "--max-per-client",
+    "4",
+    "--queue-timeout",
+    "60",
+    "--thread-workers",
+    "128",
+    "--process-workers",
+    "2"
+  ],
+  "runs": [
+    {
+      "server": "threaded",
+      "clients": 1,
+      "requests_per_client": 4,
+      "io_latency_ms": 20,
+      "wall_seconds": 0.138,
+      "throughput_rps": 29.9,
+      "latency_ms": {
+        "count": 4,
+        "average": 33.31,
+        "p50": 36.13,
+        "p95": 36.33,
+        "p99": 36.33,
+        "max": 36.33
+      },
+      "server_queue_ms": {
+        "count": 4,
+        "average": 0.32,
+        "p50": 0.26,
+        "p95": 0.5,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "server_run_ms": {
+        "count": 4,
+        "average": 29.93,
+        "p50": 29.62,
+        "p95": 34.45,
+        "p99": 34.45,
+        "max": 34.45
+      },
+      "successful": 4,
+      "failed": 0,
+      "total": 4,
+      "error_rate": 0.0,
+      "cpu_seconds_max": null,
+      "rss_bytes_max": null,
+      "outcomes": {
+        "success": 4
+      }
+    },
+    {
+      "server": "threaded",
+      "clients": 10,
+      "requests_per_client": 4,
+      "io_latency_ms": 20,
+      "wall_seconds": 0.172,
+      "throughput_rps": 237.45,
+      "latency_ms": {
+        "count": 40,
+        "average": 38.27,
+        "p50": 34.14,
+        "p95": 64.18,
+        "p99": 69.61,
+        "max": 69.61
+      },
+      "server_queue_ms": {
+        "count": 40,
+        "average": 1.03,
+        "p50": 1.02,
+        "p95": 2.51,
+        "p99": 2.95,
+        "max": 2.95
+      },
+      "server_run_ms": {
+        "count": 40,
+        "average": 28.85,
+        "p50": 28.7,
+        "p95": 33.37,
+        "p99": 37.19,
+        "max": 37.19
+      },
+      "successful": 40,
+      "failed": 0,
+      "total": 40,
+      "error_rate": 0.0,
+      "cpu_seconds_max": null,
+      "rss_bytes_max": null,
+      "outcomes": {
+        "success": 40
+      }
+    },
+    {
+      "server": "threaded",
+      "clients": 25,
+      "requests_per_client": 4,
+      "io_latency_ms": 20,
+      "wall_seconds": 0.246,
+      "throughput_rps": 414.27,
+      "latency_ms": {
+        "count": 100,
+        "average": 46.65,
+        "p50": 33.65,
+        "p95": 93.93,
+        "p99": 97.45,
+        "max": 101.93
+      },
+      "server_queue_ms": {
+        "count": 100,
+        "average": 1.14,
+        "p50": 0.89,
+        "p95": 2.57,
+        "p99": 5.42,
+        "max": 5.71
+      },
+      "server_run_ms": {
+        "count": 100,
+        "average": 29.6,
+        "p50": 28.1,
+        "p95": 42.04,
+        "p99": 46.71,
+        "max": 48.4
+      },
+      "successful": 100,
+      "failed": 0,
+      "total": 100,
+      "error_rate": 0.0,
+      "cpu_seconds_max": 0.516,
+      "rss_bytes_max": 33685504,
+      "outcomes": {
+        "success": 100
+      }
+    },
+    {
+      "server": "threaded",
+      "clients": 50,
+      "requests_per_client": 4,
+      "io_latency_ms": 20,
+      "wall_seconds": 0.275,
+      "throughput_rps": 759.37,
+      "latency_ms": {
+        "count": 200,
+        "average": 53.89,
+        "p50": 46.74,
+        "p95": 100.03,
+        "p99": 103.82,
+        "max": 118.09
+      },
+      "server_queue_ms": {
+        "count": 200,
+        "average": 1.92,
+        "p50": 1.63,
+        "p95": 4.96,
+        "p99": 6.26,
+        "max": 6.49
+      },
+      "server_run_ms": {
+        "count": 200,
+        "average": 38.74,
+        "p50": 37.13,
+        "p95": 60.27,
+        "p99": 70.73,
+        "max": 72.39
+      },
+      "successful": 200,
+      "failed": 0,
+      "total": 200,
+      "error_rate": 0.0,
+      "cpu_seconds_max": 0.5,
+      "rss_bytes_max": 36192256,
+      "outcomes": {
+        "success": 200
+      }
+    },
+    {
+      "server": "threaded",
+      "clients": 100,
+      "requests_per_client": 4,
+      "io_latency_ms": 20,
+      "wall_seconds": 0.417,
+      "throughput_rps": 969.95,
+      "latency_ms": {
+        "count": 400,
+        "average": 84.23,
+        "p50": 74.34,
+        "p95": 153.64,
+        "p99": 192.81,
+        "max": 215.4
+      },
+      "server_queue_ms": {
+        "count": 400,
+        "average": 19.57,
+        "p50": 13.19,
+        "p95": 49.31,
+        "p99": 53.75,
+        "max": 54.96
+      },
+      "server_run_ms": {
+        "count": 400,
+        "average": 38.83,
+        "p50": 37.98,
+        "p95": 58.03,
+        "p99": 65.9,
+        "max": 71.95
+      },
+      "successful": 400,
+      "failed": 0,
+      "total": 400,
+      "error_rate": 0.0,
+      "cpu_seconds_max": 0.656,
+      "rss_bytes_max": 39309312,
+      "outcomes": {
+        "success": 400
+      }
+    },
+    {
+      "server": "async",
+      "clients": 1,
+      "requests_per_client": 4,
+      "io_latency_ms": 20,
+      "wall_seconds": 0.131,
+      "throughput_rps": 31.07,
+      "latency_ms": {
+        "count": 4,
+        "average": 32.06,
+        "p50": 31.54,
+        "p95": 35.4,
+        "p99": 35.4,
+        "max": 35.4
+      },
+      "server_queue_ms": {
+        "count": 4,
+        "average": 0.26,
+        "p50": 0.28,
+        "p95": 0.29,
+        "p99": 0.29,
+        "max": 0.29
+      },
+      "server_run_ms": {
+        "count": 4,
+        "average": 30.27,
+        "p50": 30.17,
+        "p95": 32.57,
+        "p99": 32.57,
+        "max": 32.57
+      },
+      "successful": 4,
+      "failed": 0,
+      "total": 4,
+      "error_rate": 0.0,
+      "cpu_seconds_max": null,
+      "rss_bytes_max": null,
+      "outcomes": {
+        "success": 4
+      }
+    },
+    {
+      "server": "async",
+      "clients": 10,
+      "requests_per_client": 4,
+      "io_latency_ms": 20,
+      "wall_seconds": 0.217,
+      "throughput_rps": 187.92,
+      "latency_ms": {
+        "count": 40,
+        "average": 48.57,
+        "p50": 42.67,
+        "p95": 82.53,
+        "p99": 83.1,
+        "max": 83.1
+      },
+      "server_queue_ms": {
+        "count": 40,
+        "average": 2.74,
+        "p50": 1.67,
+        "p95": 4.36,
+        "p99": 32.42,
+        "max": 32.42
+      },
+      "server_run_ms": {
+        "count": 40,
+        "average": 38.89,
+        "p50": 34.02,
+        "p95": 76.86,
+        "p99": 77.12,
+        "max": 77.12
+      },
+      "successful": 40,
+      "failed": 0,
+      "total": 40,
+      "error_rate": 0.0,
+      "cpu_seconds_max": 0.359,
+      "rss_bytes_max": 32059392,
+      "outcomes": {
+        "success": 40
+      }
+    },
+    {
+      "server": "async",
+      "clients": 25,
+      "requests_per_client": 4,
+      "io_latency_ms": 20,
+      "wall_seconds": 0.187,
+      "throughput_rps": 548.25,
+      "latency_ms": {
+        "count": 100,
+        "average": 39.64,
+        "p50": 34.46,
+        "p95": 66.32,
+        "p99": 70.19,
+        "max": 72.45
+      },
+      "server_queue_ms": {
+        "count": 100,
+        "average": 2.45,
+        "p50": 0.96,
+        "p95": 8.06,
+        "p99": 13.19,
+        "max": 13.48
+      },
+      "server_run_ms": {
+        "count": 100,
+        "average": 31.02,
+        "p50": 30.04,
+        "p95": 43.89,
+        "p99": 45.3,
+        "max": 45.72
+      },
+      "successful": 100,
+      "failed": 0,
+      "total": 100,
+      "error_rate": 0.0,
+      "cpu_seconds_max": null,
+      "rss_bytes_max": null,
+      "outcomes": {
+        "success": 100
+      }
+    },
+    {
+      "server": "async",
+      "clients": 50,
+      "requests_per_client": 4,
+      "io_latency_ms": 20,
+      "wall_seconds": 0.567,
+      "throughput_rps": 372.45,
+      "latency_ms": {
+        "count": 200,
+        "average": 95.87,
+        "p50": 85.64,
+        "p95": 181.64,
+        "p99": 220.49,
+        "max": 237.12
+      },
+      "server_queue_ms": {
+        "count": 200,
+        "average": 14.96,
+        "p50": 7.98,
+        "p95": 45.28,
+        "p99": 46.05,
+        "max": 47.28
+      },
+      "server_run_ms": {
+        "count": 200,
+        "average": 40.23,
+        "p50": 35.53,
+        "p95": 79.18,
+        "p99": 92.28,
+        "max": 93.87
+      },
+      "successful": 200,
+      "failed": 0,
+      "total": 200,
+      "error_rate": 0.0,
+      "cpu_seconds_max": 0.344,
+      "rss_bytes_max": 37724160,
+      "outcomes": {
+        "success": 200
+      }
+    },
+    {
+      "server": "async",
+      "clients": 100,
+      "requests_per_client": 4,
+      "io_latency_ms": 20,
+      "wall_seconds": 1.105,
+      "throughput_rps": 363.44,
+      "latency_ms": {
+        "count": 400,
+        "average": 242.64,
+        "p50": 251.21,
+        "p95": 465.39,
+        "p99": 491.73,
+        "max": 678.59
+      },
+      "server_queue_ms": {
+        "count": 400,
+        "average": 81.38,
+        "p50": 46.92,
+        "p95": 412.18,
+        "p99": 420.13,
+        "max": 421.15
+      },
+      "server_run_ms": {
+        "count": 400,
+        "average": 49.94,
+        "p50": 43.07,
+        "p95": 92.05,
+        "p99": 99.3,
+        "max": 117.68
+      },
+      "successful": 400,
+      "failed": 0,
+      "total": 400,
+      "error_rate": 0.0,
+      "cpu_seconds_max": 0.5,
+      "rss_bytes_max": 43012096,
+      "outcomes": {
+        "success": 400
+      }
+    }
+  ]
+}

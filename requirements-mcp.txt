@@ -1,0 +1,4 @@
+# Optional. Only mcp_server.py, mcp_bridge.server_adapter and mcp_bridge.client need these (Python 3.11+).
+# The assignment servers, the runtime and the agent run on the standard library alone.
+mcp==2.4.0
+uvicorn>=0.30

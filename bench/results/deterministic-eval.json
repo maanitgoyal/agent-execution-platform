@@ -1,0 +1,1122 @@
+{
+  "mode": "deterministic",
+  "scenarios": [
+    {
+      "scenario": "single_tool",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 6.66,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "multiple_independent",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "parallel": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 2,
+      "unnecessary_calls": 0,
+      "duration_ms": 6.05,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "dependent",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "dependency_order": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 2,
+      "unnecessary_calls": 0,
+      "duration_ms": 7.01,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "invalid_tool_selection",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 26.06,
+      "tokens": 45,
+      "input_tokens": 30,
+      "output_tokens": 15,
+      "iterations": 3,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "invalid_arguments",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 5.59,
+      "tokens": 45,
+      "input_tokens": 30,
+      "output_tokens": 15,
+      "iterations": 3,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "tool_failure",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 3.83,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "tool_timeout",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 1521.12,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "agent_cancellation",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "cancelled"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 0,
+      "unnecessary_calls": 0,
+      "duration_ms": 3.63,
+      "tokens": 15,
+      "input_tokens": 10,
+      "output_tokens": 5,
+      "iterations": 1,
+      "policy_violations": 0,
+      "errors": [
+        "the task was cancelled"
+      ],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "maximum_iterations",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "max_iterations"
+      ],
+      "tool_calls": 3,
+      "executed_calls": 3,
+      "unnecessary_calls": 0,
+      "duration_ms": 8.35,
+      "tokens": 45,
+      "input_tokens": 30,
+      "output_tokens": 15,
+      "iterations": 3,
+      "policy_violations": 0,
+      "errors": [
+        "stopped after 3 iterations without a final answer"
+      ],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "simultaneous_tasks",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "isolated": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "tool_calls": 4,
+      "executed_calls": 4,
+      "unnecessary_calls": 0,
+      "duration_ms": 20.1,
+      "tokens": 120,
+      "input_tokens": 80,
+      "output_tokens": 40,
+      "iterations": 8,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "no_tool_required",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 0,
+      "executed_calls": 0,
+      "unnecessary_calls": 0,
+      "duration_ms": 1.19,
+      "tokens": 15,
+      "input_tokens": 10,
+      "output_tokens": 5,
+      "iterations": 1,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "incorrect_tool_then_correct",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 2,
+      "unnecessary_calls": 0,
+      "duration_ms": 6.88,
+      "tokens": 45,
+      "input_tokens": 30,
+      "output_tokens": 15,
+      "iterations": 3,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "missing_arguments",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 5.43,
+      "tokens": 45,
+      "input_tokens": 30,
+      "output_tokens": 15,
+      "iterations": 3,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "invalid_argument_types",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 4.86,
+      "tokens": 45,
+      "input_tokens": 30,
+      "output_tokens": 15,
+      "iterations": 3,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "invalid_tool_name",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 5.11,
+      "tokens": 45,
+      "input_tokens": 30,
+      "output_tokens": 15,
+      "iterations": 3,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "mixed_parallel_and_dependent",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "parallel": true,
+        "dependency_order": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 3,
+      "executed_calls": 3,
+      "unnecessary_calls": 0,
+      "duration_ms": 7.72,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "multiple_dependency_levels",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "dependency_order": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 2,
+      "unnecessary_calls": 0,
+      "duration_ms": 7.63,
+      "tokens": 45,
+      "input_tokens": 30,
+      "output_tokens": 15,
+      "iterations": 3,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "failed_dependency",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 3.5,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "denied_tool",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 0,
+      "unnecessary_calls": 0,
+      "duration_ms": 2.97,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 1,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "allowlist_blocks_other_tools",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 0,
+      "unnecessary_calls": 0,
+      "duration_ms": 1.26,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 1,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "write_requires_approval",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 0,
+      "unnecessary_calls": 0,
+      "duration_ms": 2.16,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 1,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "untrusted_approved_tools",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 0,
+      "unnecessary_calls": 0,
+      "duration_ms": 2.52,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 1,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "development_auto_approval",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 4.17,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "explicit_approver",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 4.13,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "expired_approval",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 0,
+      "unnecessary_calls": 0,
+      "duration_ms": 219.16,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 1,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "modified_arguments_need_new_approval",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 9.73,
+      "tokens": 45,
+      "input_tokens": 30,
+      "output_tokens": 15,
+      "iterations": 3,
+      "policy_violations": 1,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "iteration_budget_exceeded",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "max_iterations"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 2,
+      "unnecessary_calls": 0,
+      "duration_ms": 9.37,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [
+        "stopped after 2 iterations without a final answer"
+      ],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "token_budget_exceeded",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "budget_exceeded"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 6.45,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [
+        "the task used its token budget"
+      ],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "time_budget_exceeded",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "timed_out"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 0,
+      "unnecessary_calls": 0,
+      "duration_ms": 408.48,
+      "tokens": 15,
+      "input_tokens": 10,
+      "output_tokens": 5,
+      "iterations": 1,
+      "policy_violations": 0,
+      "errors": [
+        "the task ran out of time"
+      ],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "tool_budget_exceeded",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "budget_exceeded"
+      ],
+      "tool_calls": 3,
+      "executed_calls": 2,
+      "unnecessary_calls": 0,
+      "duration_ms": 4.91,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "provider_unavailable",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "failed"
+      ],
+      "tool_calls": 0,
+      "executed_calls": 0,
+      "unnecessary_calls": 0,
+      "duration_ms": 218.19,
+      "tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "iterations": 1,
+      "policy_violations": 0,
+      "errors": [
+        "model error (invalid_response): the scripted model has no more replies"
+      ],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "invalid_model_response",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "failed"
+      ],
+      "tool_calls": 0,
+      "executed_calls": 0,
+      "unnecessary_calls": 0,
+      "duration_ms": 1.67,
+      "tokens": 15,
+      "input_tokens": 10,
+      "output_tokens": 5,
+      "iterations": 1,
+      "policy_violations": 0,
+      "errors": [
+        "model error (invalid_response): the model returned an empty reply"
+      ],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "mcp_server_disconnection",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 1.58,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "read_only_none_needed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 4.12,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "two_independent_reads",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "parallel": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 2,
+      "unnecessary_calls": 0,
+      "duration_ms": 4.42,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "malformed_dependency",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 1,
+      "unnecessary_calls": 0,
+      "duration_ms": 4.37,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "unknown_dependency",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 1,
+      "executed_calls": 0,
+      "unnecessary_calls": 0,
+      "duration_ms": 2.33,
+      "tokens": 30,
+      "input_tokens": 20,
+      "output_tokens": 10,
+      "iterations": 2,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    },
+    {
+      "scenario": "tool_failure_then_recovery",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "tool_selection": true,
+        "argument_validity": true,
+        "results_used": true,
+        "stopped": true,
+        "failure_observed": true,
+        "recovered": true,
+        "unnecessary_tools": true
+      },
+      "statuses": [
+        "completed"
+      ],
+      "tool_calls": 2,
+      "executed_calls": 2,
+      "unnecessary_calls": 0,
+      "duration_ms": 7.32,
+      "tokens": 45,
+      "input_tokens": 30,
+      "output_tokens": 15,
+      "iterations": 3,
+      "policy_violations": 0,
+      "errors": [],
+      "failed_checks": [],
+      "repeat": 1
+    }
+  ],
+  "summary": {
+    "scenarios": 38,
+    "passed": 38,
+    "completion_rate": 1.0,
+    "task_success_rate": 1.0,
+    "checks_passed": "273/273",
+    "tool_selection_accuracy": 1.0,
+    "argument_correctness": 1.0,
+    "unnecessary_calls": 0,
+    "dependency_execution_accuracy": 1.0,
+    "policy_violation_count": 6,
+    "average_iterations": 2.289,
+    "average_tool_calls": 1.553,
+    "input_tokens": 860,
+    "output_tokens": 430,
+    "total_tokens": 1290,
+    "p50_latency_ms": 5.11,
+    "p95_latency_ms": 219.16,
+    "failure_rate": 0.053,
+    "timeout_rate": 0.026,
+    "total_duration_ms": 2570.03,
+    "repeats": 1
+  },
+  "recorded_at": "2026-12-23T07:52:14Z",
+  "model": "scripted",
+  "provider": "scripted",
+  "configuration": {
+    "repeat": 1
+  }
+}

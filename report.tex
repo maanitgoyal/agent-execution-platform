@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+
+\begin{document}
+
+\begin{center}
+COMP3331/COMP9331 Assignment Report\\
+Maanit Goyal \quad November 2026
+\end{center}
+
+\section{Implementation}
+
+The submission is two Python programs, \texttt{client.py} and \texttt{server.py}. The supplied helpers build the JSON-RPC objects, load the weather file, and compute the tool results. The networking code is sockets only. There is no HTTP library and no MCP library.
+
+The client reads one JSON command per line from standard input. \texttt{discover} sends \texttt{server/discover}, \texttt{list} sends \texttt{tools/list}, and \texttt{call} sends \texttt{tools/call}. Ids start at 1. A tool call also gets a progress token \texttt{p1}, \texttt{p2}, and so on. \texttt{wait} blocks until the calls that are already running have finished, then prints \texttt{idle}. \texttt{cancel} closes one call. End of input does the same drain as \texttt{wait}.
+
+Each accepted call runs on its own thread. The thread keeps that call's id, token, socket, and deadline separate from the others. The deadline is \texttt{time.monotonic()} plus the \texttt{--timeout} value, taken when the command is accepted. Progress messages do not move it. The request is a \texttt{POST /mcp} with \texttt{Content-Length}, \texttt{Content-Type: application/json}, \texttt{Accept}, \texttt{MCP-Protocol-Version}, \texttt{Mcp-Method}, and \texttt{Mcp-Name} on a tool call.
+
+Reading a response does not treat one \texttt{recv} as one message. The client accumulates bytes until the header block ends, then follows \texttt{Content-Type}. A JSON body is read to its \texttt{Content-Length}. An event stream is decoded as HTTP chunks first. Chunk boundaries and server-sent event boundaries are tracked separately, so one read can contain several events, or only part of one. A progress event is printed as soon as it is complete. The \texttt{finished} line is printed only after the chunked body ends with the zero chunk. If that body is cut short, the socket is closed and the call is not retried.
+
+A finished call puts its socket back in a small pool. The next call can reuse it, which is what happens when the user waits for one analysis and then sends another command. If a call is still in progress, the pool has nothing free for a second exchange on that socket, so the new call opens another connection. Cancel, timeout, and a broken read all close that call's socket and leave it out of the pool. Closing one socket does not touch the others.
+
+The server binds to \texttt{127.0.0.1} and the port from \texttt{--port}. Each accepted connection is given a thread, its own read buffer, and no mutable state from any other connection. The dataset is loaded once from \texttt{support/data/readings.json} and is only read. Quick tools and discovery return one JSON document with \texttt{Content-Length}. \texttt{analyse\_readings} does that too when the request has no progress token. With a token, the server sends \texttt{Transfer-Encoding: chunked} and \texttt{Content-Type: text/event-stream}. The supplied analysis function calls back after each of the eight readings. Each callback is written as one \texttt{data:} event in its own chunk. The final result is another event, and the body ends with \texttt{0\textbackslash r\textbackslash n\textbackslash r\textbackslash n}.
+
+While that analysis is running, a side thread watches the socket. If the client closes it, the watcher sets the stop event that was passed into the analysis function. The function then raises its cancellation error and the server writes nothing further on that connection. Another client's thread keeps running. Unknown methods are HTTP 404 with code \texttt{-32601}. Unknown tools are HTTP 400 with code \texttt{-32602}. A known tool that rejects its arguments is HTTP 200 with \texttt{isError} set, which is a tool result rather than a JSON-RPC error.
+
+The main limitation is that one connection never carries two requests at the same time. Overlap uses extra connections, not pipelining. A failed request is also not retried, because the client cannot know whether the server already started it. The client refuses a ninth call while eight are still active.
+
+\section{Comparison}
+
+Both runs called \texttt{analyse\_readings} with station \texttt{AU01}. The server was \texttt{python -B server.py --port 51000 --analysis-delay 0.1}. Every client used \texttt{--host 127.0.0.1 --port 51000 --timeout 30}. The delay is 0.1\,s before each of the eight readings, so the waiting inside one analysis is 0.8\,s before the final result. The machine was Windows with Python 3.12, run from \texttt{work-python}. The clock was PowerShell \texttt{Measure-Command}, and the number reported below is \texttt{TotalSeconds}. That interval starts when the client process is launched and stops when it exits, so it includes process startup.
+
+For the sequential run I used one client and a file of four identical calls, each followed by \texttt{wait}. The client therefore finished one analysis, returned that socket to the pool, and reused it for the next call. Nothing overlapped. The run took 3.780\,s. All four calls returned HTTP 200 with count 8 and mean 23.5\,C. None failed.
+
+For the concurrent run I started four client processes before any of them had finished. Each process read a file with one analysis and one \texttt{wait}, so each had its own connection. The run took 1.642\,s, and all four calls completed with the same result.
+
+The concurrent run is shorter because those four connections sit in four server threads, and the 0.1\,s waits happen together. The sequential client is stuck on one connection until each eight-step wait is over, so it pays about 3.2\,s of delay plus one process start. Four times the single-call time of 1.325\,s would be 5.300\,s, which is more than 3.780\,s, because that single-call figure includes a startup cost that the sequential client pays only once.
+
+\section{Concurrent clients}
+
+I repeated the one-call file for 1, 4, 8, and 16 processes. The call, the arguments, the server delay, the timeout, and the timing method were the same as in Section~2. For 4, 8, and 16, a loop started every process and only then waited until all of them had exited, so none of the later clients were waiting for an earlier client to finish before being launched. Each process wrote its own output file. I counted a call as completed only when that file contained \texttt{"outcome": "success"}. Any other outcome would have been a failure, including a process that exited without a success line.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\hline
+Clients & Completed & Failed & Time (s) \\
+\hline
+1  & 1  & 0 & 1.325 \\
+4  & 4  & 0 & 1.642 \\
+8  & 8  & 0 & 2.027 \\
+16 & 16 & 0 & 2.406 \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Interpretation}
+
+Every call completed at each count in the table. The largest tested count with no failures is 16. I did not try a larger number, and the assignment's own bound is 16 simultaneous connections, so 16 is not evidence that a bigger run would also succeed.
+
+The time goes from 1.325\,s at one client to 2.406\,s at sixteen. That is not sixteen times longer. Most of a single call is the fixed 0.8\,s of step delay, and the server can do those waits on separate threads. The increase that does show up is consistent with starting more Python processes and scheduling more threads on one machine. The clock also includes that startup, and the clients talked to \texttt{127.0.0.1}, so the numbers do not say anything about delay across a real network. They were taken on Windows, not on CSE. Output was written to files rather than to the terminal, which avoids a slow console but is still part of the measured interval. No run in this table produced a timeout, a network error, or a tool error.
+
+\end{document}

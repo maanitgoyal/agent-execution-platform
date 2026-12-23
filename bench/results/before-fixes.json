@@ -1,0 +1,5208 @@
+{
+  "environment": {
+    "python": "3.12.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 22,
+    "server_options": [
+      "--tool-set",
+      "full",
+      "--max-connections",
+      "512",
+      "--max-queue",
+      "4096",
+      "--max-concurrent",
+      "64",
+      "--max-per-client",
+      "4",
+      "--queue-timeout",
+      "60",
+      "--process-workers",
+      "4"
+    ],
+    "repeats": 3,
+    "warmup_runs": 1,
+    "scenarios": {
+      "A": {
+        "title": "sequential baseline",
+        "requests_per_client": 40,
+        "mix": {
+          "io": 1.0
+        },
+        "fixed_clients": 1
+      },
+      "B": {
+        "title": "blocking I/O",
+        "requests_per_client": 6,
+        "mix": {
+          "io": 1.0
+        }
+      },
+      "C": {
+        "title": "CPU in process pool",
+        "requests_per_client": 3,
+        "mix": {
+          "cpu": 1.0
+        }
+      },
+      "D": {
+        "title": "streaming with slow readers",
+        "requests_per_client": 2,
+        "mix": {
+          "stream": 1.0
+        },
+        "slow_read_ms": 5
+      },
+      "E": {
+        "title": "mixed",
+        "requests_per_client": 5,
+        "mix": {
+          "io": 0.6,
+          "cpu": 0.2,
+          "stream": 0.2
+        }
+      },
+      "F": {
+        "title": "failures, timeouts and cancels",
+        "requests_per_client": 4,
+        "mix": {
+          "io": 0.5,
+          "fail": 0.2,
+          "timeout": 0.1,
+          "cancel": 0.2
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "server": "threaded",
+      "scenario": "A",
+      "title": "sequential baseline",
+      "clients": 1,
+      "repeat": 1,
+      "total": 40,
+      "successful": 40,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 40
+      },
+      "wall_seconds": 1.2606,
+      "throughput_rps": 31.73,
+      "success_rps": 31.73,
+      "latency_ms": {
+        "count": 40,
+        "average": 31.45,
+        "p50": 31.36,
+        "p95": 32.84,
+        "p99": 36.04,
+        "max": 36.04
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "A",
+      "title": "sequential baseline",
+      "clients": 1,
+      "repeat": 2,
+      "total": 40,
+      "successful": 40,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 40
+      },
+      "wall_seconds": 1.2586,
+      "throughput_rps": 31.78,
+      "success_rps": 31.78,
+      "latency_ms": {
+        "count": 40,
+        "average": 31.4,
+        "p50": 31.25,
+        "p95": 33.07,
+        "p99": 43.01,
+        "max": 43.01
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "A",
+      "title": "sequential baseline",
+      "clients": 1,
+      "repeat": 3,
+      "total": 40,
+      "successful": 40,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 40
+      },
+      "wall_seconds": 1.2562,
+      "throughput_rps": 31.84,
+      "success_rps": 31.84,
+      "latency_ms": {
+        "count": 40,
+        "average": 31.33,
+        "p50": 31.14,
+        "p95": 33.25,
+        "p99": 36.87,
+        "max": 36.87
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 1,
+      "repeat": 1,
+      "total": 6,
+      "successful": 6,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 6
+      },
+      "wall_seconds": 0.1963,
+      "throughput_rps": 30.56,
+      "success_rps": 30.56,
+      "latency_ms": {
+        "count": 6,
+        "average": 32.56,
+        "p50": 30.61,
+        "p95": 39.57,
+        "p99": 39.57,
+        "max": 39.57
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 1,
+      "repeat": 2,
+      "total": 6,
+      "successful": 6,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 6
+      },
+      "wall_seconds": 0.1824,
+      "throughput_rps": 32.89,
+      "success_rps": 32.89,
+      "latency_ms": {
+        "count": 6,
+        "average": 30.29,
+        "p50": 30.92,
+        "p95": 32.41,
+        "p99": 32.41,
+        "max": 32.41
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 1,
+      "repeat": 3,
+      "total": 6,
+      "successful": 6,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 6
+      },
+      "wall_seconds": 0.1972,
+      "throughput_rps": 30.43,
+      "success_rps": 30.43,
+      "latency_ms": {
+        "count": 6,
+        "average": 32.73,
+        "p50": 31.52,
+        "p95": 40.38,
+        "p99": 40.38,
+        "max": 40.38
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 10,
+      "repeat": 1,
+      "total": 60,
+      "successful": 60,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 60
+      },
+      "wall_seconds": 0.2749,
+      "throughput_rps": 218.26,
+      "success_rps": 218.26,
+      "latency_ms": {
+        "count": 60,
+        "average": 42.01,
+        "p50": 44.76,
+        "p95": 53.94,
+        "p99": 56.88,
+        "max": 60.03
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 10,
+      "repeat": 2,
+      "total": 60,
+      "successful": 60,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 60
+      },
+      "wall_seconds": 0.2576,
+      "throughput_rps": 232.88,
+      "success_rps": 232.88,
+      "latency_ms": {
+        "count": 60,
+        "average": 37.46,
+        "p50": 33.96,
+        "p95": 52.4,
+        "p99": 56.06,
+        "max": 63.38
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 10,
+      "repeat": 3,
+      "total": 60,
+      "successful": 60,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 60
+      },
+      "wall_seconds": 0.2423,
+      "throughput_rps": 247.58,
+      "success_rps": 247.58,
+      "latency_ms": {
+        "count": 60,
+        "average": 36.16,
+        "p50": 33.68,
+        "p95": 48.22,
+        "p99": 49.35,
+        "max": 49.36
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 25,
+      "repeat": 1,
+      "total": 150,
+      "successful": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 150
+      },
+      "wall_seconds": 0.4736,
+      "throughput_rps": 316.75,
+      "success_rps": 316.75,
+      "latency_ms": {
+        "count": 150,
+        "average": 67.66,
+        "p50": 64.74,
+        "p95": 101.22,
+        "p99": 109.18,
+        "max": 111.84
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 25,
+      "repeat": 2,
+      "total": 150,
+      "successful": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 150
+      },
+      "wall_seconds": 0.3805,
+      "throughput_rps": 394.22,
+      "success_rps": 394.22,
+      "latency_ms": {
+        "count": 150,
+        "average": 54.84,
+        "p50": 50.21,
+        "p95": 89.49,
+        "p99": 118.86,
+        "max": 119.66
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 25,
+      "repeat": 3,
+      "total": 150,
+      "successful": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 150
+      },
+      "wall_seconds": 0.4096,
+      "throughput_rps": 366.17,
+      "success_rps": 366.17,
+      "latency_ms": {
+        "count": 150,
+        "average": 59.6,
+        "p50": 59.59,
+        "p95": 87.98,
+        "p99": 100.36,
+        "max": 105.95
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 50,
+      "repeat": 1,
+      "total": 300,
+      "successful": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 300
+      },
+      "wall_seconds": 0.6256,
+      "throughput_rps": 479.5,
+      "success_rps": 479.5,
+      "latency_ms": {
+        "count": 300,
+        "average": 92.21,
+        "p50": 88.15,
+        "p95": 148.95,
+        "p99": 162.3,
+        "max": 175.07
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 50,
+      "repeat": 2,
+      "total": 300,
+      "successful": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 300
+      },
+      "wall_seconds": 0.589,
+      "throughput_rps": 509.3,
+      "success_rps": 509.3,
+      "latency_ms": {
+        "count": 300,
+        "average": 87.16,
+        "p50": 80.7,
+        "p95": 142.39,
+        "p99": 153.48,
+        "max": 157.61
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 50,
+      "repeat": 3,
+      "total": 300,
+      "successful": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 300
+      },
+      "wall_seconds": 0.5904,
+      "throughput_rps": 508.1,
+      "success_rps": 508.1,
+      "latency_ms": {
+        "count": 300,
+        "average": 86.53,
+        "p50": 83.44,
+        "p95": 142.45,
+        "p99": 155.57,
+        "max": 174.86
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 100,
+      "repeat": 1,
+      "total": 600,
+      "successful": 600,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 600
+      },
+      "wall_seconds": 1.1784,
+      "throughput_rps": 509.15,
+      "success_rps": 509.15,
+      "latency_ms": {
+        "count": 600,
+        "average": 171.43,
+        "p50": 163.31,
+        "p95": 276.27,
+        "p99": 317.56,
+        "max": 388.43
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 100,
+      "repeat": 2,
+      "total": 600,
+      "successful": 600,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 600
+      },
+      "wall_seconds": 1.2688,
+      "throughput_rps": 472.87,
+      "success_rps": 472.87,
+      "latency_ms": {
+        "count": 600,
+        "average": 184.37,
+        "p50": 169.74,
+        "p95": 313.77,
+        "p99": 385.3,
+        "max": 451.65
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 100,
+      "repeat": 3,
+      "total": 600,
+      "successful": 600,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 600
+      },
+      "wall_seconds": 1.1741,
+      "throughput_rps": 511.01,
+      "success_rps": 511.01,
+      "latency_ms": {
+        "count": 600,
+        "average": 172.99,
+        "p50": 165.6,
+        "p95": 268.75,
+        "p99": 300.94,
+        "max": 331.6
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 1,
+      "repeat": 1,
+      "total": 3,
+      "successful": 3,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 3
+      },
+      "wall_seconds": 0.1961,
+      "throughput_rps": 15.3,
+      "success_rps": 15.3,
+      "latency_ms": {
+        "count": 3,
+        "average": 65.14,
+        "p50": 65.41,
+        "p95": 70.31,
+        "p99": 70.31,
+        "max": 70.31
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 1,
+      "repeat": 2,
+      "total": 3,
+      "successful": 3,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 3
+      },
+      "wall_seconds": 0.2184,
+      "throughput_rps": 13.74,
+      "success_rps": 13.74,
+      "latency_ms": {
+        "count": 3,
+        "average": 72.55,
+        "p50": 61.44,
+        "p95": 96.09,
+        "p99": 96.09,
+        "max": 96.09
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 1,
+      "repeat": 3,
+      "total": 3,
+      "successful": 3,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 3
+      },
+      "wall_seconds": 0.1406,
+      "throughput_rps": 21.34,
+      "success_rps": 21.34,
+      "latency_ms": {
+        "count": 3,
+        "average": 46.64,
+        "p50": 45.12,
+        "p95": 53.56,
+        "p99": 53.56,
+        "max": 53.56
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 10,
+      "repeat": 1,
+      "total": 30,
+      "successful": 30,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 30
+      },
+      "wall_seconds": 0.5323,
+      "throughput_rps": 56.36,
+      "success_rps": 56.36,
+      "latency_ms": {
+        "count": 30,
+        "average": 150.21,
+        "p50": 143.47,
+        "p95": 199.16,
+        "p99": 202.6,
+        "max": 202.6
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 10,
+      "repeat": 2,
+      "total": 30,
+      "successful": 30,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 30
+      },
+      "wall_seconds": 0.4976,
+      "throughput_rps": 60.29,
+      "success_rps": 60.29,
+      "latency_ms": {
+        "count": 30,
+        "average": 143.62,
+        "p50": 141.09,
+        "p95": 205.5,
+        "p99": 226.28,
+        "max": 226.28
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 10,
+      "repeat": 3,
+      "total": 30,
+      "successful": 30,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 30
+      },
+      "wall_seconds": 0.5533,
+      "throughput_rps": 54.22,
+      "success_rps": 54.22,
+      "latency_ms": {
+        "count": 30,
+        "average": 158.76,
+        "p50": 147.91,
+        "p95": 211.73,
+        "p99": 218.12,
+        "max": 218.12
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 25,
+      "repeat": 1,
+      "total": 75,
+      "successful": 75,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 75
+      },
+      "wall_seconds": 1.1913,
+      "throughput_rps": 62.96,
+      "success_rps": 62.96,
+      "latency_ms": {
+        "count": 75,
+        "average": 343.16,
+        "p50": 354.97,
+        "p95": 456.5,
+        "p99": 480.17,
+        "max": 508.38
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 25,
+      "repeat": 2,
+      "total": 75,
+      "successful": 75,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 75
+      },
+      "wall_seconds": 1.3396,
+      "throughput_rps": 55.99,
+      "success_rps": 55.99,
+      "latency_ms": {
+        "count": 75,
+        "average": 382.67,
+        "p50": 405.9,
+        "p95": 467.04,
+        "p99": 470.6,
+        "max": 506.64
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 25,
+      "repeat": 3,
+      "total": 75,
+      "successful": 75,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 75
+      },
+      "wall_seconds": 1.2052,
+      "throughput_rps": 62.23,
+      "success_rps": 62.23,
+      "latency_ms": {
+        "count": 75,
+        "average": 333.54,
+        "p50": 366.5,
+        "p95": 382.75,
+        "p99": 397.81,
+        "max": 435.5
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 50,
+      "repeat": 1,
+      "total": 150,
+      "successful": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 150
+      },
+      "wall_seconds": 2.4537,
+      "throughput_rps": 61.13,
+      "success_rps": 61.13,
+      "latency_ms": {
+        "count": 150,
+        "average": 705.95,
+        "p50": 733.08,
+        "p95": 909.19,
+        "p99": 916.27,
+        "max": 919.01
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 50,
+      "repeat": 2,
+      "total": 150,
+      "successful": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 150
+      },
+      "wall_seconds": 2.0063,
+      "throughput_rps": 74.76,
+      "success_rps": 74.76,
+      "latency_ms": {
+        "count": 150,
+        "average": 566.03,
+        "p50": 584.54,
+        "p95": 720.07,
+        "p99": 772.79,
+        "max": 813.17
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 50,
+      "repeat": 3,
+      "total": 150,
+      "successful": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 150
+      },
+      "wall_seconds": 2.2508,
+      "throughput_rps": 66.64,
+      "success_rps": 66.64,
+      "latency_ms": {
+        "count": 150,
+        "average": 638.28,
+        "p50": 661.47,
+        "p95": 839.25,
+        "p99": 864.18,
+        "max": 907.59
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 100,
+      "repeat": 1,
+      "total": 300,
+      "successful": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 300
+      },
+      "wall_seconds": 4.4396,
+      "throughput_rps": 67.57,
+      "success_rps": 67.57,
+      "latency_ms": {
+        "count": 300,
+        "average": 1222.77,
+        "p50": 1305.85,
+        "p95": 1509.87,
+        "p99": 1592.81,
+        "max": 1667.98
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 100,
+      "repeat": 2,
+      "total": 300,
+      "successful": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 300
+      },
+      "wall_seconds": 4.8509,
+      "throughput_rps": 61.84,
+      "success_rps": 61.84,
+      "latency_ms": {
+        "count": 300,
+        "average": 1335.58,
+        "p50": 1442.31,
+        "p95": 1654.85,
+        "p99": 1737.03,
+        "max": 1776.38
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 100,
+      "repeat": 3,
+      "total": 300,
+      "successful": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 300
+      },
+      "wall_seconds": 4.7856,
+      "throughput_rps": 62.69,
+      "success_rps": 62.69,
+      "latency_ms": {
+        "count": 300,
+        "average": 1103.53,
+        "p50": 876.38,
+        "p95": 2746.3,
+        "p99": 2915.25,
+        "max": 2967.03
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 1,
+      "repeat": 1,
+      "total": 2,
+      "successful": 2,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 2
+      },
+      "wall_seconds": 0.3543,
+      "throughput_rps": 5.65,
+      "success_rps": 5.65,
+      "latency_ms": {
+        "count": 2,
+        "average": 176.85,
+        "p50": 172.2,
+        "p95": 181.51,
+        "p99": 181.51,
+        "max": 181.51
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 1,
+      "repeat": 2,
+      "total": 2,
+      "successful": 2,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 2
+      },
+      "wall_seconds": 0.3477,
+      "throughput_rps": 5.75,
+      "success_rps": 5.75,
+      "latency_ms": {
+        "count": 2,
+        "average": 173.47,
+        "p50": 165.33,
+        "p95": 181.61,
+        "p99": 181.61,
+        "max": 181.61
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 1,
+      "repeat": 3,
+      "total": 2,
+      "successful": 2,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 2
+      },
+      "wall_seconds": 0.3694,
+      "throughput_rps": 5.41,
+      "success_rps": 5.41,
+      "latency_ms": {
+        "count": 2,
+        "average": 184.13,
+        "p50": 167.12,
+        "p95": 201.13,
+        "p99": 201.13,
+        "max": 201.13
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 10,
+      "repeat": 1,
+      "total": 20,
+      "successful": 20,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 20
+      },
+      "wall_seconds": 0.3849,
+      "throughput_rps": 51.96,
+      "success_rps": 51.96,
+      "latency_ms": {
+        "count": 20,
+        "average": 181.72,
+        "p50": 183.96,
+        "p95": 199.84,
+        "p99": 201.51,
+        "max": 201.51
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 10,
+      "repeat": 2,
+      "total": 20,
+      "successful": 20,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 20
+      },
+      "wall_seconds": 0.729,
+      "throughput_rps": 27.43,
+      "success_rps": 27.43,
+      "latency_ms": {
+        "count": 20,
+        "average": 339.85,
+        "p50": 353.15,
+        "p95": 547.48,
+        "p99": 549.97,
+        "max": 549.97
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 10,
+      "repeat": 3,
+      "total": 20,
+      "successful": 20,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 20
+      },
+      "wall_seconds": 0.3773,
+      "throughput_rps": 53.01,
+      "success_rps": 53.01,
+      "latency_ms": {
+        "count": 20,
+        "average": 179.76,
+        "p50": 174.65,
+        "p95": 195.76,
+        "p99": 202.88,
+        "max": 202.88
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 25,
+      "repeat": 1,
+      "total": 50,
+      "successful": 50,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 50
+      },
+      "wall_seconds": 0.483,
+      "throughput_rps": 103.51,
+      "success_rps": 103.51,
+      "latency_ms": {
+        "count": 50,
+        "average": 215.49,
+        "p50": 217.49,
+        "p95": 250.21,
+        "p99": 262.26,
+        "max": 262.26
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 25,
+      "repeat": 2,
+      "total": 50,
+      "successful": 50,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 50
+      },
+      "wall_seconds": 0.4919,
+      "throughput_rps": 101.64,
+      "success_rps": 101.64,
+      "latency_ms": {
+        "count": 50,
+        "average": 221.83,
+        "p50": 203.98,
+        "p95": 280.71,
+        "p99": 298.6,
+        "max": 298.6
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 25,
+      "repeat": 3,
+      "total": 50,
+      "successful": 50,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 50
+      },
+      "wall_seconds": 0.4679,
+      "throughput_rps": 106.87,
+      "success_rps": 106.87,
+      "latency_ms": {
+        "count": 50,
+        "average": 220.23,
+        "p50": 217.97,
+        "p95": 267.94,
+        "p99": 282.09,
+        "max": 282.09
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 50,
+      "repeat": 1,
+      "total": 100,
+      "successful": 100,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 100
+      },
+      "wall_seconds": 0.8329,
+      "throughput_rps": 120.07,
+      "success_rps": 120.07,
+      "latency_ms": {
+        "count": 100,
+        "average": 334.18,
+        "p50": 322.83,
+        "p95": 519.95,
+        "p99": 539.85,
+        "max": 544.73
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 50,
+      "repeat": 2,
+      "total": 100,
+      "successful": 100,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 100
+      },
+      "wall_seconds": 0.6476,
+      "throughput_rps": 154.41,
+      "success_rps": 154.41,
+      "latency_ms": {
+        "count": 100,
+        "average": 272.8,
+        "p50": 270.79,
+        "p95": 352.88,
+        "p99": 378.12,
+        "max": 379.59
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 50,
+      "repeat": 3,
+      "total": 100,
+      "successful": 100,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 100
+      },
+      "wall_seconds": 0.6268,
+      "throughput_rps": 159.53,
+      "success_rps": 159.53,
+      "latency_ms": {
+        "count": 100,
+        "average": 268.7,
+        "p50": 259.15,
+        "p95": 353.79,
+        "p99": 377.07,
+        "max": 390.43
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 100,
+      "repeat": 1,
+      "total": 200,
+      "successful": 200,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 200
+      },
+      "wall_seconds": 1.1232,
+      "throughput_rps": 178.07,
+      "success_rps": 178.07,
+      "latency_ms": {
+        "count": 200,
+        "average": 441.69,
+        "p50": 420.26,
+        "p95": 692.41,
+        "p99": 751.82,
+        "max": 768.66
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 100,
+      "repeat": 2,
+      "total": 200,
+      "successful": 200,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 200
+      },
+      "wall_seconds": 1.2729,
+      "throughput_rps": 157.12,
+      "success_rps": 157.12,
+      "latency_ms": {
+        "count": 200,
+        "average": 485.94,
+        "p50": 456.76,
+        "p95": 790.25,
+        "p99": 850.52,
+        "max": 898.25
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 100,
+      "repeat": 3,
+      "total": 200,
+      "successful": 200,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 200
+      },
+      "wall_seconds": 1.1834,
+      "throughput_rps": 169.01,
+      "success_rps": 169.01,
+      "latency_ms": {
+        "count": 200,
+        "average": 467.97,
+        "p50": 444.07,
+        "p95": 723.5,
+        "p99": 792.02,
+        "max": 818.45
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 1,
+      "repeat": 1,
+      "total": 5,
+      "successful": 5,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 5
+      },
+      "wall_seconds": 0.1981,
+      "throughput_rps": 25.24,
+      "success_rps": 25.24,
+      "latency_ms": {
+        "count": 5,
+        "average": 39.45,
+        "p50": 31.41,
+        "p95": 54.27,
+        "p99": 54.27,
+        "max": 54.27
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 1,
+      "repeat": 2,
+      "total": 5,
+      "successful": 5,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 5
+      },
+      "wall_seconds": 0.5859,
+      "throughput_rps": 8.53,
+      "success_rps": 8.53,
+      "latency_ms": {
+        "count": 5,
+        "average": 117.0,
+        "p50": 157.46,
+        "p95": 160.53,
+        "p99": 160.53,
+        "max": 160.53
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 1,
+      "repeat": 3,
+      "total": 5,
+      "successful": 5,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 5
+      },
+      "wall_seconds": 0.261,
+      "throughput_rps": 19.16,
+      "success_rps": 19.16,
+      "latency_ms": {
+        "count": 5,
+        "average": 52.03,
+        "p50": 53.42,
+        "p95": 67.16,
+        "p99": 67.16,
+        "max": 67.16
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 10,
+      "repeat": 1,
+      "total": 50,
+      "successful": 50,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 50
+      },
+      "wall_seconds": 0.6047,
+      "throughput_rps": 82.69,
+      "success_rps": 82.69,
+      "latency_ms": {
+        "count": 50,
+        "average": 61.64,
+        "p50": 48.07,
+        "p95": 171.33,
+        "p99": 191.68,
+        "max": 191.68
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 10,
+      "repeat": 2,
+      "total": 50,
+      "successful": 50,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 50
+      },
+      "wall_seconds": 0.6473,
+      "throughput_rps": 77.24,
+      "success_rps": 77.24,
+      "latency_ms": {
+        "count": 50,
+        "average": 89.46,
+        "p50": 58.53,
+        "p95": 173.9,
+        "p99": 218.83,
+        "max": 218.83
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 10,
+      "repeat": 3,
+      "total": 50,
+      "successful": 50,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 50
+      },
+      "wall_seconds": 0.6952,
+      "throughput_rps": 71.92,
+      "success_rps": 71.92,
+      "latency_ms": {
+        "count": 50,
+        "average": 89.91,
+        "p50": 62.55,
+        "p95": 188.55,
+        "p99": 194.65,
+        "max": 194.65
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 25,
+      "repeat": 1,
+      "total": 125,
+      "successful": 125,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 125
+      },
+      "wall_seconds": 0.8581,
+      "throughput_rps": 145.67,
+      "success_rps": 145.67,
+      "latency_ms": {
+        "count": 125,
+        "average": 99.54,
+        "p50": 79.75,
+        "p95": 224.03,
+        "p99": 252.02,
+        "max": 339.18
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 25,
+      "repeat": 2,
+      "total": 125,
+      "successful": 125,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 125
+      },
+      "wall_seconds": 0.6822,
+      "throughput_rps": 183.22,
+      "success_rps": 183.22,
+      "latency_ms": {
+        "count": 125,
+        "average": 103.25,
+        "p50": 82.2,
+        "p95": 207.45,
+        "p99": 253.84,
+        "max": 368.8
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 25,
+      "repeat": 3,
+      "total": 125,
+      "successful": 125,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 125
+      },
+      "wall_seconds": 0.7568,
+      "throughput_rps": 165.16,
+      "success_rps": 165.16,
+      "latency_ms": {
+        "count": 125,
+        "average": 93.8,
+        "p50": 61.86,
+        "p95": 221.96,
+        "p99": 258.07,
+        "max": 281.22
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 50,
+      "repeat": 1,
+      "total": 250,
+      "successful": 250,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 250
+      },
+      "wall_seconds": 1.4021,
+      "throughput_rps": 178.3,
+      "success_rps": 178.3,
+      "latency_ms": {
+        "count": 250,
+        "average": 167.25,
+        "p50": 122.84,
+        "p95": 455.08,
+        "p99": 495.18,
+        "max": 498.39
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 50,
+      "repeat": 2,
+      "total": 250,
+      "successful": 250,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 250
+      },
+      "wall_seconds": 1.226,
+      "throughput_rps": 203.91,
+      "success_rps": 203.91,
+      "latency_ms": {
+        "count": 250,
+        "average": 171.33,
+        "p50": 162.35,
+        "p95": 447.72,
+        "p99": 489.33,
+        "max": 490.71
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 50,
+      "repeat": 3,
+      "total": 250,
+      "successful": 250,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 250
+      },
+      "wall_seconds": 1.3393,
+      "throughput_rps": 186.67,
+      "success_rps": 186.67,
+      "latency_ms": {
+        "count": 250,
+        "average": 156.77,
+        "p50": 127.31,
+        "p95": 434.5,
+        "p99": 484.42,
+        "max": 523.26
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 100,
+      "repeat": 1,
+      "total": 500,
+      "successful": 500,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 500
+      },
+      "wall_seconds": 2.4875,
+      "throughput_rps": 201.01,
+      "success_rps": 201.01,
+      "latency_ms": {
+        "count": 500,
+        "average": 284.9,
+        "p50": 168.91,
+        "p95": 932.32,
+        "p99": 987.73,
+        "max": 1016.25
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 100,
+      "repeat": 2,
+      "total": 500,
+      "successful": 500,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 500
+      },
+      "wall_seconds": 2.6234,
+      "throughput_rps": 190.59,
+      "success_rps": 190.59,
+      "latency_ms": {
+        "count": 500,
+        "average": 319.95,
+        "p50": 169.46,
+        "p95": 1091.29,
+        "p99": 1138.41,
+        "max": 1744.12
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 100,
+      "repeat": 3,
+      "total": 500,
+      "successful": 500,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 500
+      },
+      "wall_seconds": 2.4321,
+      "throughput_rps": 205.59,
+      "success_rps": 205.59,
+      "latency_ms": {
+        "count": 500,
+        "average": 298.35,
+        "p50": 173.37,
+        "p95": 922.99,
+        "p99": 976.52,
+        "max": 1048.35
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 1,
+      "repeat": 1,
+      "total": 4,
+      "successful": 2,
+      "failed": 1,
+      "rejected": 0,
+      "timeouts": 1,
+      "cancellations": 0,
+      "outcomes": {
+        "timeout": 1,
+        "tool_error": 1,
+        "success": 2
+      },
+      "wall_seconds": 2.0797,
+      "throughput_rps": 1.92,
+      "success_rps": 0.96,
+      "latency_ms": {
+        "count": 4,
+        "average": 519.75,
+        "p50": 30.12,
+        "p95": 2016.13,
+        "p99": 2016.13,
+        "max": 2016.13
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 1,
+      "repeat": 2,
+      "total": 4,
+      "successful": 1,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 1,
+      "cancellations": 2,
+      "outcomes": {
+        "success": 1,
+        "cancelled": 2,
+        "timeout": 1
+      },
+      "wall_seconds": 2.1668,
+      "throughput_rps": 1.85,
+      "success_rps": 0.46,
+      "latency_ms": {
+        "count": 4,
+        "average": 541.39,
+        "p50": 61.79,
+        "p95": 2013.34,
+        "p99": 2013.34,
+        "max": 2013.34
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 1,
+      "repeat": 3,
+      "total": 4,
+      "successful": 2,
+      "failed": 1,
+      "rejected": 0,
+      "timeouts": 1,
+      "cancellations": 0,
+      "outcomes": {
+        "tool_error": 1,
+        "success": 2,
+        "timeout": 1
+      },
+      "wall_seconds": 2.093,
+      "throughput_rps": 1.91,
+      "success_rps": 0.96,
+      "latency_ms": {
+        "count": 4,
+        "average": 523.09,
+        "p50": 35.96,
+        "p95": 2018.63,
+        "p99": 2018.63,
+        "max": 2018.63
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 10,
+      "repeat": 1,
+      "total": 40,
+      "successful": 19,
+      "failed": 10,
+      "rejected": 0,
+      "timeouts": 4,
+      "cancellations": 7,
+      "outcomes": {
+        "tool_error": 10,
+        "success": 19,
+        "cancelled": 7,
+        "timeout": 4
+      },
+      "wall_seconds": 2.1821,
+      "throughput_rps": 18.33,
+      "success_rps": 8.71,
+      "latency_ms": {
+        "count": 40,
+        "average": 238.29,
+        "p50": 42.9,
+        "p95": 2020.8,
+        "p99": 2040.57,
+        "max": 2040.57
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 10,
+      "repeat": 2,
+      "total": 40,
+      "successful": 18,
+      "failed": 10,
+      "rejected": 0,
+      "timeouts": 6,
+      "cancellations": 6,
+      "outcomes": {
+        "tool_error": 10,
+        "success": 18,
+        "cancelled": 6,
+        "timeout": 6
+      },
+      "wall_seconds": 4.0565,
+      "throughput_rps": 9.86,
+      "success_rps": 4.44,
+      "latency_ms": {
+        "count": 40,
+        "average": 335.96,
+        "p50": 40.44,
+        "p95": 2019.28,
+        "p99": 2117.38,
+        "max": 2117.38
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 10,
+      "repeat": 3,
+      "total": 40,
+      "successful": 20,
+      "failed": 6,
+      "rejected": 0,
+      "timeouts": 8,
+      "cancellations": 6,
+      "outcomes": {
+        "tool_error": 6,
+        "success": 20,
+        "cancelled": 6,
+        "timeout": 8
+      },
+      "wall_seconds": 4.1843,
+      "throughput_rps": 9.56,
+      "success_rps": 4.78,
+      "latency_ms": {
+        "count": 40,
+        "average": 435.45,
+        "p50": 45.53,
+        "p95": 2022.34,
+        "p99": 2034.84,
+        "max": 2034.84
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 25,
+      "repeat": 1,
+      "total": 100,
+      "successful": 52,
+      "failed": 23,
+      "rejected": 0,
+      "timeouts": 11,
+      "cancellations": 14,
+      "outcomes": {
+        "tool_error": 23,
+        "success": 52,
+        "cancelled": 14,
+        "timeout": 11
+      },
+      "wall_seconds": 4.1923,
+      "throughput_rps": 23.85,
+      "success_rps": 12.4,
+      "latency_ms": {
+        "count": 100,
+        "average": 271.28,
+        "p50": 56.97,
+        "p95": 2027.25,
+        "p99": 2055.08,
+        "max": 2066.58
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 25,
+      "repeat": 2,
+      "total": 100,
+      "successful": 48,
+      "failed": 21,
+      "rejected": 0,
+      "timeouts": 10,
+      "cancellations": 21,
+      "outcomes": {
+        "tool_error": 21,
+        "success": 48,
+        "cancelled": 21,
+        "timeout": 10
+      },
+      "wall_seconds": 4.0913,
+      "throughput_rps": 24.44,
+      "success_rps": 11.73,
+      "latency_ms": {
+        "count": 100,
+        "average": 249.51,
+        "p50": 51.01,
+        "p95": 2018.75,
+        "p99": 2053.59,
+        "max": 2072.23
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 25,
+      "repeat": 3,
+      "total": 100,
+      "successful": 52,
+      "failed": 19,
+      "rejected": 0,
+      "timeouts": 16,
+      "cancellations": 13,
+      "outcomes": {
+        "tool_error": 19,
+        "success": 52,
+        "cancelled": 13,
+        "timeout": 16
+      },
+      "wall_seconds": 4.1907,
+      "throughput_rps": 23.86,
+      "success_rps": 12.41,
+      "latency_ms": {
+        "count": 100,
+        "average": 366.99,
+        "p50": 53.88,
+        "p95": 2017.47,
+        "p99": 2049.29,
+        "max": 2074.71
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 50,
+      "repeat": 1,
+      "total": 200,
+      "successful": 102,
+      "failed": 38,
+      "rejected": 0,
+      "timeouts": 23,
+      "cancellations": 37,
+      "outcomes": {
+        "tool_error": 38,
+        "success": 102,
+        "cancelled": 37,
+        "timeout": 23
+      },
+      "wall_seconds": 6.2116,
+      "throughput_rps": 32.2,
+      "success_rps": 16.42,
+      "latency_ms": {
+        "count": 200,
+        "average": 311.64,
+        "p50": 91.06,
+        "p95": 2041.75,
+        "p99": 2118.3,
+        "max": 2151.29
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 50,
+      "repeat": 2,
+      "total": 200,
+      "successful": 90,
+      "failed": 45,
+      "rejected": 0,
+      "timeouts": 21,
+      "cancellations": 44,
+      "outcomes": {
+        "tool_error": 45,
+        "success": 90,
+        "cancelled": 44,
+        "timeout": 21
+      },
+      "wall_seconds": 4.2519,
+      "throughput_rps": 47.04,
+      "success_rps": 21.17,
+      "latency_ms": {
+        "count": 200,
+        "average": 292.17,
+        "p50": 86.07,
+        "p95": 2038.84,
+        "p99": 2088.67,
+        "max": 2117.43
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 50,
+      "repeat": 3,
+      "total": 200,
+      "successful": 96,
+      "failed": 44,
+      "rejected": 0,
+      "timeouts": 27,
+      "cancellations": 33,
+      "outcomes": {
+        "tool_error": 44,
+        "success": 96,
+        "cancelled": 33,
+        "timeout": 27
+      },
+      "wall_seconds": 4.311,
+      "throughput_rps": 46.39,
+      "success_rps": 22.27,
+      "latency_ms": {
+        "count": 200,
+        "average": 356.56,
+        "p50": 93.29,
+        "p95": 2043.4,
+        "p99": 2104.77,
+        "max": 2161.33
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 100,
+      "repeat": 1,
+      "total": 400,
+      "successful": 206,
+      "failed": 88,
+      "rejected": 0,
+      "timeouts": 34,
+      "cancellations": 72,
+      "outcomes": {
+        "success": 206,
+        "tool_error": 88,
+        "cancelled": 72,
+        "timeout": 34
+      },
+      "wall_seconds": 6.2861,
+      "throughput_rps": 63.63,
+      "success_rps": 32.77,
+      "latency_ms": {
+        "count": 400,
+        "average": 319.46,
+        "p50": 151.7,
+        "p95": 2053.61,
+        "p99": 2219.92,
+        "max": 2302.62
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 100,
+      "repeat": 2,
+      "total": 400,
+      "successful": 192,
+      "failed": 89,
+      "rejected": 0,
+      "timeouts": 44,
+      "cancellations": 75,
+      "outcomes": {
+        "tool_error": 89,
+        "success": 192,
+        "cancelled": 75,
+        "timeout": 44
+      },
+      "wall_seconds": 4.5859,
+      "throughput_rps": 87.22,
+      "success_rps": 41.87,
+      "latency_ms": {
+        "count": 400,
+        "average": 366.12,
+        "p50": 146.94,
+        "p95": 2065.0,
+        "p99": 2238.7,
+        "max": 2263.64
+      }
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 100,
+      "repeat": 3,
+      "total": 400,
+      "successful": 201,
+      "failed": 77,
+      "rejected": 0,
+      "timeouts": 52,
+      "cancellations": 70,
+      "outcomes": {
+        "tool_error": 77,
+        "success": 201,
+        "cancelled": 70,
+        "timeout": 52
+      },
+      "wall_seconds": 4.6507,
+      "throughput_rps": 86.01,
+      "success_rps": 43.22,
+      "latency_ms": {
+        "count": 400,
+        "average": 415.99,
+        "p50": 164.14,
+        "p95": 2123.9,
+        "p99": 2225.44,
+        "max": 2359.56
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "A",
+      "title": "sequential baseline",
+      "clients": 1,
+      "repeat": 1,
+      "total": 40,
+      "successful": 40,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 40
+      },
+      "wall_seconds": 1.2618,
+      "throughput_rps": 31.7,
+      "success_rps": 31.7,
+      "latency_ms": {
+        "count": 40,
+        "average": 31.48,
+        "p50": 31.26,
+        "p95": 33.8,
+        "p99": 40.04,
+        "max": 40.04
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "A",
+      "title": "sequential baseline",
+      "clients": 1,
+      "repeat": 2,
+      "total": 40,
+      "successful": 40,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 40
+      },
+      "wall_seconds": 1.2585,
+      "throughput_rps": 31.79,
+      "success_rps": 31.79,
+      "latency_ms": {
+        "count": 40,
+        "average": 31.39,
+        "p50": 31.31,
+        "p95": 33.5,
+        "p99": 41.46,
+        "max": 41.46
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "A",
+      "title": "sequential baseline",
+      "clients": 1,
+      "repeat": 3,
+      "total": 40,
+      "successful": 40,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 40
+      },
+      "wall_seconds": 1.2477,
+      "throughput_rps": 32.06,
+      "success_rps": 32.06,
+      "latency_ms": {
+        "count": 40,
+        "average": 31.13,
+        "p50": 31.14,
+        "p95": 33.04,
+        "p99": 34.61,
+        "max": 34.61
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 1,
+      "repeat": 1,
+      "total": 6,
+      "successful": 6,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 6
+      },
+      "wall_seconds": 0.1948,
+      "throughput_rps": 30.8,
+      "success_rps": 30.8,
+      "latency_ms": {
+        "count": 6,
+        "average": 32.32,
+        "p50": 31.15,
+        "p95": 39.79,
+        "p99": 39.79,
+        "max": 39.79
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 1,
+      "repeat": 2,
+      "total": 6,
+      "successful": 6,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 6
+      },
+      "wall_seconds": 0.1956,
+      "throughput_rps": 30.68,
+      "success_rps": 30.68,
+      "latency_ms": {
+        "count": 6,
+        "average": 32.45,
+        "p50": 30.9,
+        "p95": 39.03,
+        "p99": 39.03,
+        "max": 39.03
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 1,
+      "repeat": 3,
+      "total": 6,
+      "successful": 6,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 6
+      },
+      "wall_seconds": 0.1975,
+      "throughput_rps": 30.38,
+      "success_rps": 30.38,
+      "latency_ms": {
+        "count": 6,
+        "average": 32.76,
+        "p50": 30.92,
+        "p95": 39.89,
+        "p99": 39.89,
+        "max": 39.89
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 10,
+      "repeat": 1,
+      "total": 60,
+      "successful": 60,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 60
+      },
+      "wall_seconds": 0.2632,
+      "throughput_rps": 227.96,
+      "success_rps": 227.96,
+      "latency_ms": {
+        "count": 60,
+        "average": 41.35,
+        "p50": 43.53,
+        "p95": 53.4,
+        "p99": 54.56,
+        "max": 56.68
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 10,
+      "repeat": 2,
+      "total": 60,
+      "successful": 60,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 60
+      },
+      "wall_seconds": 0.2719,
+      "throughput_rps": 220.64,
+      "success_rps": 220.64,
+      "latency_ms": {
+        "count": 60,
+        "average": 42.08,
+        "p50": 44.64,
+        "p95": 51.67,
+        "p99": 53.7,
+        "max": 54.63
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 10,
+      "repeat": 3,
+      "total": 60,
+      "successful": 60,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 60
+      },
+      "wall_seconds": 0.2241,
+      "throughput_rps": 267.78,
+      "success_rps": 267.78,
+      "latency_ms": {
+        "count": 60,
+        "average": 34.79,
+        "p50": 32.12,
+        "p95": 55.99,
+        "p99": 58.49,
+        "max": 60.16
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 25,
+      "repeat": 1,
+      "total": 150,
+      "successful": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 150
+      },
+      "wall_seconds": 0.3737,
+      "throughput_rps": 401.38,
+      "success_rps": 401.38,
+      "latency_ms": {
+        "count": 150,
+        "average": 55.47,
+        "p50": 50.72,
+        "p95": 90.71,
+        "p99": 105.12,
+        "max": 108.03
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 25,
+      "repeat": 2,
+      "total": 150,
+      "successful": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 150
+      },
+      "wall_seconds": 0.3489,
+      "throughput_rps": 429.94,
+      "success_rps": 429.94,
+      "latency_ms": {
+        "count": 150,
+        "average": 51.45,
+        "p50": 47.76,
+        "p95": 78.94,
+        "p99": 84.17,
+        "max": 89.16
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 25,
+      "repeat": 3,
+      "total": 150,
+      "successful": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 150
+      },
+      "wall_seconds": 0.3423,
+      "throughput_rps": 438.24,
+      "success_rps": 438.24,
+      "latency_ms": {
+        "count": 150,
+        "average": 51.38,
+        "p50": 48.74,
+        "p95": 69.12,
+        "p99": 76.79,
+        "max": 80.89
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 50,
+      "repeat": 1,
+      "total": 300,
+      "successful": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 300
+      },
+      "wall_seconds": 0.5576,
+      "throughput_rps": 538.01,
+      "success_rps": 538.01,
+      "latency_ms": {
+        "count": 300,
+        "average": 78.69,
+        "p50": 77.42,
+        "p95": 120.19,
+        "p99": 143.57,
+        "max": 159.03
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 50,
+      "repeat": 2,
+      "total": 300,
+      "successful": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 300
+      },
+      "wall_seconds": 0.5612,
+      "throughput_rps": 534.53,
+      "success_rps": 534.53,
+      "latency_ms": {
+        "count": 300,
+        "average": 83.82,
+        "p50": 82.05,
+        "p95": 118.09,
+        "p99": 135.75,
+        "max": 140.48
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 50,
+      "repeat": 3,
+      "total": 300,
+      "successful": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 300
+      },
+      "wall_seconds": 0.4134,
+      "throughput_rps": 725.76,
+      "success_rps": 725.76,
+      "latency_ms": {
+        "count": 300,
+        "average": 57.7,
+        "p50": 48.96,
+        "p95": 121.98,
+        "p99": 136.23,
+        "max": 143.0
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 100,
+      "repeat": 1,
+      "total": 600,
+      "successful": 600,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 600
+      },
+      "wall_seconds": 0.5068,
+      "throughput_rps": 1183.97,
+      "success_rps": 1183.97,
+      "latency_ms": {
+        "count": 600,
+        "average": 75.71,
+        "p50": 70.91,
+        "p95": 117.97,
+        "p99": 125.48,
+        "max": 130.96
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 100,
+      "repeat": 2,
+      "total": 600,
+      "successful": 600,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 600
+      },
+      "wall_seconds": 0.5879,
+      "throughput_rps": 1020.66,
+      "success_rps": 1020.66,
+      "latency_ms": {
+        "count": 600,
+        "average": 84.84,
+        "p50": 69.93,
+        "p95": 179.41,
+        "p99": 193.1,
+        "max": 200.42
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "title": "blocking I/O",
+      "clients": 100,
+      "repeat": 3,
+      "total": 600,
+      "successful": 600,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 600
+      },
+      "wall_seconds": 0.4986,
+      "throughput_rps": 1203.36,
+      "success_rps": 1203.36,
+      "latency_ms": {
+        "count": 600,
+        "average": 69.28,
+        "p50": 63.21,
+        "p95": 106.66,
+        "p99": 111.84,
+        "max": 117.35
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 1,
+      "repeat": 1,
+      "total": 3,
+      "successful": 3,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 3
+      },
+      "wall_seconds": 0.0951,
+      "throughput_rps": 31.54,
+      "success_rps": 31.54,
+      "latency_ms": {
+        "count": 3,
+        "average": 31.59,
+        "p50": 32.46,
+        "p95": 33.4,
+        "p99": 33.4,
+        "max": 33.4
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 1,
+      "repeat": 2,
+      "total": 3,
+      "successful": 3,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 3
+      },
+      "wall_seconds": 0.0745,
+      "throughput_rps": 40.25,
+      "success_rps": 40.25,
+      "latency_ms": {
+        "count": 3,
+        "average": 24.71,
+        "p50": 25.79,
+        "p95": 26.02,
+        "p99": 26.02,
+        "max": 26.02
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 1,
+      "repeat": 3,
+      "total": 3,
+      "successful": 3,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 3
+      },
+      "wall_seconds": 0.0729,
+      "throughput_rps": 41.16,
+      "success_rps": 41.16,
+      "latency_ms": {
+        "count": 3,
+        "average": 24.17,
+        "p50": 24.09,
+        "p95": 25.83,
+        "p99": 25.83,
+        "max": 25.83
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 10,
+      "repeat": 1,
+      "total": 30,
+      "successful": 30,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 30
+      },
+      "wall_seconds": 0.2327,
+      "throughput_rps": 128.94,
+      "success_rps": 128.94,
+      "latency_ms": {
+        "count": 30,
+        "average": 67.27,
+        "p50": 67.49,
+        "p95": 96.49,
+        "p99": 97.56,
+        "max": 97.56
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 10,
+      "repeat": 2,
+      "total": 30,
+      "successful": 30,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 30
+      },
+      "wall_seconds": 0.2246,
+      "throughput_rps": 133.56,
+      "success_rps": 133.56,
+      "latency_ms": {
+        "count": 30,
+        "average": 64.17,
+        "p50": 59.49,
+        "p95": 90.51,
+        "p99": 92.49,
+        "max": 92.49
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 10,
+      "repeat": 3,
+      "total": 30,
+      "successful": 30,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 30
+      },
+      "wall_seconds": 0.2122,
+      "throughput_rps": 141.37,
+      "success_rps": 141.37,
+      "latency_ms": {
+        "count": 30,
+        "average": 58.42,
+        "p50": 56.8,
+        "p95": 79.32,
+        "p99": 86.66,
+        "max": 86.66
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 25,
+      "repeat": 1,
+      "total": 75,
+      "successful": 75,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 75
+      },
+      "wall_seconds": 1.1605,
+      "throughput_rps": 64.63,
+      "success_rps": 64.63,
+      "latency_ms": {
+        "count": 75,
+        "average": 335.87,
+        "p50": 363.99,
+        "p95": 408.99,
+        "p99": 429.1,
+        "max": 466.35
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 25,
+      "repeat": 2,
+      "total": 75,
+      "successful": 75,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 75
+      },
+      "wall_seconds": 1.4495,
+      "throughput_rps": 51.74,
+      "success_rps": 51.74,
+      "latency_ms": {
+        "count": 75,
+        "average": 411.88,
+        "p50": 411.44,
+        "p95": 594.73,
+        "p99": 602.99,
+        "max": 603.9
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 25,
+      "repeat": 3,
+      "total": 75,
+      "successful": 75,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 75
+      },
+      "wall_seconds": 1.1676,
+      "throughput_rps": 64.23,
+      "success_rps": 64.23,
+      "latency_ms": {
+        "count": 75,
+        "average": 326.96,
+        "p50": 354.11,
+        "p95": 385.69,
+        "p99": 409.76,
+        "max": 429.66
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 50,
+      "repeat": 1,
+      "total": 150,
+      "successful": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 150
+      },
+      "wall_seconds": 2.6888,
+      "throughput_rps": 55.79,
+      "success_rps": 55.79,
+      "latency_ms": {
+        "count": 150,
+        "average": 756.95,
+        "p50": 812.81,
+        "p95": 1007.46,
+        "p99": 1056.53,
+        "max": 1058.54
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 50,
+      "repeat": 2,
+      "total": 150,
+      "successful": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 150
+      },
+      "wall_seconds": 2.6764,
+      "throughput_rps": 56.04,
+      "success_rps": 56.04,
+      "latency_ms": {
+        "count": 150,
+        "average": 758.56,
+        "p50": 821.25,
+        "p95": 982.79,
+        "p99": 1019.26,
+        "max": 1024.01
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 50,
+      "repeat": 3,
+      "total": 150,
+      "successful": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 150
+      },
+      "wall_seconds": 2.6896,
+      "throughput_rps": 55.77,
+      "success_rps": 55.77,
+      "latency_ms": {
+        "count": 150,
+        "average": 765.05,
+        "p50": 818.65,
+        "p95": 978.38,
+        "p99": 1017.55,
+        "max": 1020.63
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 100,
+      "repeat": 1,
+      "total": 300,
+      "successful": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 300
+      },
+      "wall_seconds": 5.5687,
+      "throughput_rps": 53.87,
+      "success_rps": 53.87,
+      "latency_ms": {
+        "count": 300,
+        "average": 1534.65,
+        "p50": 1686.69,
+        "p95": 1840.96,
+        "p99": 1909.3,
+        "max": 1970.17
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 100,
+      "repeat": 2,
+      "total": 300,
+      "successful": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 300
+      },
+      "wall_seconds": 5.4536,
+      "throughput_rps": 55.01,
+      "success_rps": 55.01,
+      "latency_ms": {
+        "count": 300,
+        "average": 1506.34,
+        "p50": 1660.0,
+        "p95": 1824.38,
+        "p99": 1833.43,
+        "max": 1850.53
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "title": "CPU in process pool",
+      "clients": 100,
+      "repeat": 3,
+      "total": 300,
+      "successful": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 300
+      },
+      "wall_seconds": 6.8424,
+      "throughput_rps": 43.84,
+      "success_rps": 43.84,
+      "latency_ms": {
+        "count": 300,
+        "average": 1980.34,
+        "p50": 1802.71,
+        "p95": 3001.85,
+        "p99": 3093.45,
+        "max": 3165.62
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 1,
+      "repeat": 1,
+      "total": 2,
+      "successful": 2,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 2
+      },
+      "wall_seconds": 0.3248,
+      "throughput_rps": 6.16,
+      "success_rps": 6.16,
+      "latency_ms": {
+        "count": 2,
+        "average": 162.08,
+        "p50": 158.59,
+        "p95": 165.57,
+        "p99": 165.57,
+        "max": 165.57
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 1,
+      "repeat": 2,
+      "total": 2,
+      "successful": 2,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 2
+      },
+      "wall_seconds": 0.3214,
+      "throughput_rps": 6.22,
+      "success_rps": 6.22,
+      "latency_ms": {
+        "count": 2,
+        "average": 160.37,
+        "p50": 156.57,
+        "p95": 164.17,
+        "p99": 164.17,
+        "max": 164.17
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 1,
+      "repeat": 3,
+      "total": 2,
+      "successful": 2,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 2
+      },
+      "wall_seconds": 0.3214,
+      "throughput_rps": 6.22,
+      "success_rps": 6.22,
+      "latency_ms": {
+        "count": 2,
+        "average": 160.16,
+        "p50": 157.93,
+        "p95": 162.38,
+        "p99": 162.38,
+        "max": 162.38
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 10,
+      "repeat": 1,
+      "total": 20,
+      "successful": 20,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 20
+      },
+      "wall_seconds": 0.3789,
+      "throughput_rps": 52.78,
+      "success_rps": 52.78,
+      "latency_ms": {
+        "count": 20,
+        "average": 181.62,
+        "p50": 183.51,
+        "p95": 198.67,
+        "p99": 200.23,
+        "max": 200.23
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 10,
+      "repeat": 2,
+      "total": 20,
+      "successful": 20,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 20
+      },
+      "wall_seconds": 0.374,
+      "throughput_rps": 53.48,
+      "success_rps": 53.48,
+      "latency_ms": {
+        "count": 20,
+        "average": 179.44,
+        "p50": 177.32,
+        "p95": 189.38,
+        "p99": 191.3,
+        "max": 191.3
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 10,
+      "repeat": 3,
+      "total": 20,
+      "successful": 20,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 20
+      },
+      "wall_seconds": 0.3782,
+      "throughput_rps": 52.88,
+      "success_rps": 52.88,
+      "latency_ms": {
+        "count": 20,
+        "average": 180.41,
+        "p50": 178.58,
+        "p95": 194.88,
+        "p99": 195.13,
+        "max": 195.13
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 25,
+      "repeat": 1,
+      "total": 50,
+      "successful": 50,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 50
+      },
+      "wall_seconds": 0.4461,
+      "throughput_rps": 112.08,
+      "success_rps": 112.08,
+      "latency_ms": {
+        "count": 50,
+        "average": 202.82,
+        "p50": 193.37,
+        "p95": 238.94,
+        "p99": 240.58,
+        "max": 240.58
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 25,
+      "repeat": 2,
+      "total": 50,
+      "successful": 50,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 50
+      },
+      "wall_seconds": 0.4493,
+      "throughput_rps": 111.29,
+      "success_rps": 111.29,
+      "latency_ms": {
+        "count": 50,
+        "average": 204.64,
+        "p50": 207.11,
+        "p95": 229.4,
+        "p99": 233.84,
+        "max": 233.84
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 25,
+      "repeat": 3,
+      "total": 50,
+      "successful": 50,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 50
+      },
+      "wall_seconds": 0.4263,
+      "throughput_rps": 117.3,
+      "success_rps": 117.3,
+      "latency_ms": {
+        "count": 50,
+        "average": 197.72,
+        "p50": 189.98,
+        "p95": 227.54,
+        "p99": 231.05,
+        "max": 231.05
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 50,
+      "repeat": 1,
+      "total": 100,
+      "successful": 100,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 100
+      },
+      "wall_seconds": 0.5967,
+      "throughput_rps": 167.58,
+      "success_rps": 167.58,
+      "latency_ms": {
+        "count": 100,
+        "average": 268.71,
+        "p50": 270.92,
+        "p95": 306.99,
+        "p99": 316.13,
+        "max": 321.96
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 50,
+      "repeat": 2,
+      "total": 100,
+      "successful": 100,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 100
+      },
+      "wall_seconds": 0.6125,
+      "throughput_rps": 163.26,
+      "success_rps": 163.26,
+      "latency_ms": {
+        "count": 100,
+        "average": 267.56,
+        "p50": 262.65,
+        "p95": 330.29,
+        "p99": 352.85,
+        "max": 354.66
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 50,
+      "repeat": 3,
+      "total": 100,
+      "successful": 100,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 100
+      },
+      "wall_seconds": 0.6142,
+      "throughput_rps": 162.81,
+      "success_rps": 162.81,
+      "latency_ms": {
+        "count": 100,
+        "average": 272.93,
+        "p50": 268.98,
+        "p95": 317.7,
+        "p99": 332.58,
+        "max": 335.92
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 100,
+      "repeat": 1,
+      "total": 200,
+      "successful": 200,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 200
+      },
+      "wall_seconds": 1.384,
+      "throughput_rps": 144.51,
+      "success_rps": 144.51,
+      "latency_ms": {
+        "count": 200,
+        "average": 574.59,
+        "p50": 678.23,
+        "p95": 881.02,
+        "p99": 898.12,
+        "max": 920.58
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 100,
+      "repeat": 2,
+      "total": 200,
+      "successful": 200,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 200
+      },
+      "wall_seconds": 1.0927,
+      "throughput_rps": 183.04,
+      "success_rps": 183.04,
+      "latency_ms": {
+        "count": 200,
+        "average": 435.79,
+        "p50": 426.57,
+        "p95": 619.82,
+        "p99": 636.77,
+        "max": 700.64
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "title": "streaming with slow readers",
+      "clients": 100,
+      "repeat": 3,
+      "total": 200,
+      "successful": 200,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 200
+      },
+      "wall_seconds": 1.0631,
+      "throughput_rps": 188.13,
+      "success_rps": 188.13,
+      "latency_ms": {
+        "count": 200,
+        "average": 427.09,
+        "p50": 411.88,
+        "p95": 595.36,
+        "p99": 649.67,
+        "max": 670.66
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 1,
+      "repeat": 1,
+      "total": 5,
+      "successful": 5,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 5
+      },
+      "wall_seconds": 0.205,
+      "throughput_rps": 24.39,
+      "success_rps": 24.39,
+      "latency_ms": {
+        "count": 5,
+        "average": 40.85,
+        "p50": 31.43,
+        "p95": 57.77,
+        "p99": 57.77,
+        "max": 57.77
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 1,
+      "repeat": 2,
+      "total": 5,
+      "successful": 5,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 5
+      },
+      "wall_seconds": 0.5722,
+      "throughput_rps": 8.74,
+      "success_rps": 8.74,
+      "latency_ms": {
+        "count": 5,
+        "average": 114.29,
+        "p50": 157.27,
+        "p95": 163.5,
+        "p99": 163.5,
+        "max": 163.5
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 1,
+      "repeat": 3,
+      "total": 5,
+      "successful": 5,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 5
+      },
+      "wall_seconds": 0.2792,
+      "throughput_rps": 17.91,
+      "success_rps": 17.91,
+      "latency_ms": {
+        "count": 5,
+        "average": 55.65,
+        "p50": 54.73,
+        "p95": 79.32,
+        "p99": 79.32,
+        "max": 79.32
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 10,
+      "repeat": 1,
+      "total": 50,
+      "successful": 50,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 50
+      },
+      "wall_seconds": 0.6007,
+      "throughput_rps": 83.23,
+      "success_rps": 83.23,
+      "latency_ms": {
+        "count": 50,
+        "average": 65.92,
+        "p50": 53.7,
+        "p95": 171.41,
+        "p99": 181.31,
+        "max": 181.31
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 10,
+      "repeat": 2,
+      "total": 50,
+      "successful": 50,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 50
+      },
+      "wall_seconds": 0.604,
+      "throughput_rps": 82.78,
+      "success_rps": 82.78,
+      "latency_ms": {
+        "count": 50,
+        "average": 83.06,
+        "p50": 59.14,
+        "p95": 173.52,
+        "p99": 209.4,
+        "max": 209.4
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 10,
+      "repeat": 3,
+      "total": 50,
+      "successful": 50,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 50
+      },
+      "wall_seconds": 0.5572,
+      "throughput_rps": 89.74,
+      "success_rps": 89.74,
+      "latency_ms": {
+        "count": 50,
+        "average": 70.27,
+        "p50": 51.97,
+        "p95": 171.28,
+        "p99": 173.81,
+        "max": 173.81
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 25,
+      "repeat": 1,
+      "total": 125,
+      "successful": 125,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 125
+      },
+      "wall_seconds": 0.8398,
+      "throughput_rps": 148.85,
+      "success_rps": 148.85,
+      "latency_ms": {
+        "count": 125,
+        "average": 89.61,
+        "p50": 69.06,
+        "p95": 178.01,
+        "p99": 206.27,
+        "max": 249.39
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 25,
+      "repeat": 2,
+      "total": 125,
+      "successful": 125,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 125
+      },
+      "wall_seconds": 0.7683,
+      "throughput_rps": 162.7,
+      "success_rps": 162.7,
+      "latency_ms": {
+        "count": 125,
+        "average": 111.18,
+        "p50": 95.72,
+        "p95": 226.91,
+        "p99": 302.22,
+        "max": 304.5
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 25,
+      "repeat": 3,
+      "total": 125,
+      "successful": 125,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 125
+      },
+      "wall_seconds": 0.7727,
+      "throughput_rps": 161.77,
+      "success_rps": 161.77,
+      "latency_ms": {
+        "count": 125,
+        "average": 102.23,
+        "p50": 67.18,
+        "p95": 228.65,
+        "p99": 281.42,
+        "max": 283.44
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 50,
+      "repeat": 1,
+      "total": 250,
+      "successful": 250,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 250
+      },
+      "wall_seconds": 1.3553,
+      "throughput_rps": 184.47,
+      "success_rps": 184.47,
+      "latency_ms": {
+        "count": 250,
+        "average": 162.58,
+        "p50": 139.75,
+        "p95": 434.25,
+        "p99": 459.98,
+        "max": 473.86
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 50,
+      "repeat": 2,
+      "total": 250,
+      "successful": 250,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 250
+      },
+      "wall_seconds": 1.2439,
+      "throughput_rps": 200.99,
+      "success_rps": 200.99,
+      "latency_ms": {
+        "count": 250,
+        "average": 191.48,
+        "p50": 193.71,
+        "p95": 406.53,
+        "p99": 514.12,
+        "max": 595.51
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 50,
+      "repeat": 3,
+      "total": 250,
+      "successful": 250,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 250
+      },
+      "wall_seconds": 1.349,
+      "throughput_rps": 185.32,
+      "success_rps": 185.32,
+      "latency_ms": {
+        "count": 250,
+        "average": 165.08,
+        "p50": 150.3,
+        "p95": 446.89,
+        "p99": 468.52,
+        "max": 480.01
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 100,
+      "repeat": 1,
+      "total": 500,
+      "successful": 500,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 500
+      },
+      "wall_seconds": 2.5061,
+      "throughput_rps": 199.52,
+      "success_rps": 199.52,
+      "latency_ms": {
+        "count": 500,
+        "average": 284.71,
+        "p50": 186.18,
+        "p95": 879.19,
+        "p99": 945.92,
+        "max": 988.23
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 100,
+      "repeat": 2,
+      "total": 500,
+      "successful": 500,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 500
+      },
+      "wall_seconds": 2.4282,
+      "throughput_rps": 205.92,
+      "success_rps": 205.92,
+      "latency_ms": {
+        "count": 500,
+        "average": 283.12,
+        "p50": 180.72,
+        "p95": 926.06,
+        "p99": 986.67,
+        "max": 1025.97
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "title": "mixed",
+      "clients": 100,
+      "repeat": 3,
+      "total": 500,
+      "successful": 500,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0,
+      "outcomes": {
+        "success": 500
+      },
+      "wall_seconds": 2.8343,
+      "throughput_rps": 176.41,
+      "success_rps": 176.41,
+      "latency_ms": {
+        "count": 500,
+        "average": 367.26,
+        "p50": 184.5,
+        "p95": 928.17,
+        "p99": 1068.86,
+        "max": 1153.27
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 1,
+      "repeat": 1,
+      "total": 4,
+      "successful": 2,
+      "failed": 1,
+      "rejected": 0,
+      "timeouts": 1,
+      "cancellations": 0,
+      "outcomes": {
+        "timeout": 1,
+        "tool_error": 1,
+        "success": 2
+      },
+      "wall_seconds": 2.0736,
+      "throughput_rps": 1.93,
+      "success_rps": 0.96,
+      "latency_ms": {
+        "count": 4,
+        "average": 518.22,
+        "p50": 30.92,
+        "p95": 2012.11,
+        "p99": 2012.11,
+        "max": 2012.11
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 1,
+      "repeat": 2,
+      "total": 4,
+      "successful": 1,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 1,
+      "cancellations": 2,
+      "outcomes": {
+        "success": 1,
+        "cancelled": 2,
+        "timeout": 1
+      },
+      "wall_seconds": 2.1834,
+      "throughput_rps": 1.83,
+      "success_rps": 0.46,
+      "latency_ms": {
+        "count": 4,
+        "average": 545.66,
+        "p50": 64.47,
+        "p95": 2018.8,
+        "p99": 2018.8,
+        "max": 2018.8
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 1,
+      "repeat": 3,
+      "total": 4,
+      "successful": 2,
+      "failed": 1,
+      "rejected": 0,
+      "timeouts": 1,
+      "cancellations": 0,
+      "outcomes": {
+        "tool_error": 1,
+        "success": 2,
+        "timeout": 1
+      },
+      "wall_seconds": 2.0807,
+      "throughput_rps": 1.92,
+      "success_rps": 0.96,
+      "latency_ms": {
+        "count": 4,
+        "average": 519.96,
+        "p50": 36.99,
+        "p95": 2004.29,
+        "p99": 2004.29,
+        "max": 2004.29
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 10,
+      "repeat": 1,
+      "total": 40,
+      "successful": 19,
+      "failed": 10,
+      "rejected": 0,
+      "timeouts": 4,
+      "cancellations": 7,
+      "outcomes": {
+        "tool_error": 10,
+        "success": 19,
+        "cancelled": 7,
+        "timeout": 4
+      },
+      "wall_seconds": 2.1255,
+      "throughput_rps": 18.82,
+      "success_rps": 8.94,
+      "latency_ms": {
+        "count": 40,
+        "average": 230.4,
+        "p50": 32.79,
+        "p95": 1997.48,
+        "p99": 2028.9,
+        "max": 2028.9
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 10,
+      "repeat": 2,
+      "total": 40,
+      "successful": 18,
+      "failed": 10,
+      "rejected": 0,
+      "timeouts": 6,
+      "cancellations": 6,
+      "outcomes": {
+        "tool_error": 10,
+        "success": 18,
+        "cancelled": 6,
+        "timeout": 6
+      },
+      "wall_seconds": 4.0784,
+      "throughput_rps": 9.81,
+      "success_rps": 4.41,
+      "latency_ms": {
+        "count": 40,
+        "average": 333.06,
+        "p50": 33.79,
+        "p95": 2020.24,
+        "p99": 2038.56,
+        "max": 2038.56
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 10,
+      "repeat": 3,
+      "total": 40,
+      "successful": 20,
+      "failed": 6,
+      "rejected": 0,
+      "timeouts": 8,
+      "cancellations": 6,
+      "outcomes": {
+        "tool_error": 6,
+        "success": 20,
+        "cancelled": 6,
+        "timeout": 8
+      },
+      "wall_seconds": 4.1879,
+      "throughput_rps": 9.55,
+      "success_rps": 4.78,
+      "latency_ms": {
+        "count": 40,
+        "average": 433.82,
+        "p50": 39.9,
+        "p95": 2025.51,
+        "p99": 2033.75,
+        "max": 2033.75
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 25,
+      "repeat": 1,
+      "total": 100,
+      "successful": 52,
+      "failed": 23,
+      "rejected": 0,
+      "timeouts": 11,
+      "cancellations": 14,
+      "outcomes": {
+        "tool_error": 23,
+        "success": 52,
+        "cancelled": 14,
+        "timeout": 11
+      },
+      "wall_seconds": 4.1441,
+      "throughput_rps": 24.13,
+      "success_rps": 12.55,
+      "latency_ms": {
+        "count": 100,
+        "average": 262.19,
+        "p50": 45.2,
+        "p95": 2019.33,
+        "p99": 2051.46,
+        "max": 2051.92
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 25,
+      "repeat": 2,
+      "total": 100,
+      "successful": 48,
+      "failed": 21,
+      "rejected": 0,
+      "timeouts": 10,
+      "cancellations": 21,
+      "outcomes": {
+        "tool_error": 21,
+        "success": 48,
+        "cancelled": 21,
+        "timeout": 10
+      },
+      "wall_seconds": 4.08,
+      "throughput_rps": 24.51,
+      "success_rps": 11.76,
+      "latency_ms": {
+        "count": 100,
+        "average": 243.96,
+        "p50": 49.74,
+        "p95": 2003.41,
+        "p99": 2030.43,
+        "max": 2056.14
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 25,
+      "repeat": 3,
+      "total": 100,
+      "successful": 52,
+      "failed": 19,
+      "rejected": 0,
+      "timeouts": 16,
+      "cancellations": 13,
+      "outcomes": {
+        "tool_error": 19,
+        "success": 52,
+        "cancelled": 13,
+        "timeout": 16
+      },
+      "wall_seconds": 4.2022,
+      "throughput_rps": 23.8,
+      "success_rps": 12.37,
+      "latency_ms": {
+        "count": 100,
+        "average": 360.35,
+        "p50": 51.03,
+        "p95": 2009.52,
+        "p99": 2056.64,
+        "max": 2059.59
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 50,
+      "repeat": 1,
+      "total": 200,
+      "successful": 102,
+      "failed": 38,
+      "rejected": 0,
+      "timeouts": 23,
+      "cancellations": 37,
+      "outcomes": {
+        "tool_error": 38,
+        "success": 102,
+        "cancelled": 37,
+        "timeout": 23
+      },
+      "wall_seconds": 6.1367,
+      "throughput_rps": 32.59,
+      "success_rps": 16.62,
+      "latency_ms": {
+        "count": 200,
+        "average": 297.8,
+        "p50": 74.28,
+        "p95": 2029.59,
+        "p99": 2069.51,
+        "max": 2094.1
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 50,
+      "repeat": 2,
+      "total": 200,
+      "successful": 90,
+      "failed": 45,
+      "rejected": 0,
+      "timeouts": 21,
+      "cancellations": 44,
+      "outcomes": {
+        "tool_error": 45,
+        "success": 90,
+        "cancelled": 44,
+        "timeout": 21
+      },
+      "wall_seconds": 4.306,
+      "throughput_rps": 46.45,
+      "success_rps": 20.9,
+      "latency_ms": {
+        "count": 200,
+        "average": 286.94,
+        "p50": 76.09,
+        "p95": 2025.17,
+        "p99": 2121.54,
+        "max": 2134.56
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 50,
+      "repeat": 3,
+      "total": 200,
+      "successful": 96,
+      "failed": 44,
+      "rejected": 0,
+      "timeouts": 27,
+      "cancellations": 33,
+      "outcomes": {
+        "tool_error": 44,
+        "success": 96,
+        "cancelled": 33,
+        "timeout": 27
+      },
+      "wall_seconds": 4.2487,
+      "throughput_rps": 47.07,
+      "success_rps": 22.6,
+      "latency_ms": {
+        "count": 200,
+        "average": 327.29,
+        "p50": 65.85,
+        "p95": 2018.91,
+        "p99": 2093.76,
+        "max": 2104.64
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 100,
+      "repeat": 1,
+      "total": 400,
+      "successful": 206,
+      "failed": 88,
+      "rejected": 0,
+      "timeouts": 34,
+      "cancellations": 72,
+      "outcomes": {
+        "tool_error": 88,
+        "success": 206,
+        "cancelled": 72,
+        "timeout": 34
+      },
+      "wall_seconds": 6.3525,
+      "throughput_rps": 62.97,
+      "success_rps": 32.43,
+      "latency_ms": {
+        "count": 400,
+        "average": 305.41,
+        "p50": 130.54,
+        "p95": 2042.46,
+        "p99": 2199.05,
+        "max": 2251.85
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 100,
+      "repeat": 2,
+      "total": 400,
+      "successful": 192,
+      "failed": 89,
+      "rejected": 0,
+      "timeouts": 44,
+      "cancellations": 75,
+      "outcomes": {
+        "tool_error": 89,
+        "success": 192,
+        "cancelled": 75,
+        "timeout": 44
+      },
+      "wall_seconds": 4.5484,
+      "throughput_rps": 87.94,
+      "success_rps": 42.21,
+      "latency_ms": {
+        "count": 400,
+        "average": 347.61,
+        "p50": 127.72,
+        "p95": 2049.82,
+        "p99": 2200.9,
+        "max": 2276.18
+      }
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "title": "failures, timeouts and cancels",
+      "clients": 100,
+      "repeat": 3,
+      "total": 400,
+      "successful": 201,
+      "failed": 77,
+      "rejected": 0,
+      "timeouts": 52,
+      "cancellations": 70,
+      "outcomes": {
+        "tool_error": 77,
+        "success": 201,
+        "cancelled": 70,
+        "timeout": 52
+      },
+      "wall_seconds": 4.4426,
+      "throughput_rps": 90.04,
+      "success_rps": 45.24,
+      "latency_ms": {
+        "count": 400,
+        "average": 370.94,
+        "p50": 113.76,
+        "p95": 2054.96,
+        "p99": 2123.85,
+        "max": 2194.12
+      }
+    }
+  ],
+  "summary": [
+    {
+      "server": "threaded",
+      "scenario": "A",
+      "clients": 1,
+      "repeats": 3,
+      "throughput_rps": 31.78,
+      "p50_ms": 31.25,
+      "p95_ms": 33.05,
+      "p99_ms": 38.64,
+      "successful": 120,
+      "total": 120,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "clients": 1,
+      "repeats": 3,
+      "throughput_rps": 31.29,
+      "p50_ms": 31.02,
+      "p95_ms": 37.45,
+      "p99_ms": 37.45,
+      "successful": 18,
+      "total": 18,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "clients": 10,
+      "repeats": 3,
+      "throughput_rps": 232.91,
+      "p50_ms": 37.47,
+      "p95_ms": 51.52,
+      "p99_ms": 54.1,
+      "successful": 180,
+      "total": 180,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "clients": 25,
+      "repeats": 3,
+      "throughput_rps": 359.05,
+      "p50_ms": 58.18,
+      "p95_ms": 92.9,
+      "p99_ms": 109.47,
+      "successful": 450,
+      "total": 450,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "clients": 50,
+      "repeats": 3,
+      "throughput_rps": 498.97,
+      "p50_ms": 84.1,
+      "p95_ms": 144.6,
+      "p99_ms": 157.12,
+      "successful": 900,
+      "total": 900,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "B",
+      "clients": 100,
+      "repeats": 3,
+      "throughput_rps": 497.68,
+      "p50_ms": 166.22,
+      "p95_ms": 286.26,
+      "p99_ms": 334.6,
+      "successful": 1800,
+      "total": 1800,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "clients": 1,
+      "repeats": 3,
+      "throughput_rps": 16.79,
+      "p50_ms": 57.32,
+      "p95_ms": 73.32,
+      "p99_ms": 73.32,
+      "successful": 9,
+      "total": 9,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "clients": 10,
+      "repeats": 3,
+      "throughput_rps": 56.96,
+      "p50_ms": 144.16,
+      "p95_ms": 205.46,
+      "p99_ms": 215.67,
+      "successful": 90,
+      "total": 90,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "clients": 25,
+      "repeats": 3,
+      "throughput_rps": 60.39,
+      "p50_ms": 375.79,
+      "p95_ms": 435.43,
+      "p99_ms": 449.53,
+      "successful": 225,
+      "total": 225,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "clients": 50,
+      "repeats": 3,
+      "throughput_rps": 67.51,
+      "p50_ms": 659.7,
+      "p95_ms": 822.84,
+      "p99_ms": 851.08,
+      "successful": 450,
+      "total": 450,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "C",
+      "clients": 100,
+      "repeats": 3,
+      "throughput_rps": 64.03,
+      "p50_ms": 1208.18,
+      "p95_ms": 1970.34,
+      "p99_ms": 2081.7,
+      "successful": 900,
+      "total": 900,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "clients": 1,
+      "repeats": 3,
+      "throughput_rps": 5.6,
+      "p50_ms": 168.22,
+      "p95_ms": 188.08,
+      "p99_ms": 188.08,
+      "successful": 6,
+      "total": 6,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "clients": 10,
+      "repeats": 3,
+      "throughput_rps": 44.13,
+      "p50_ms": 237.25,
+      "p95_ms": 314.36,
+      "p99_ms": 318.12,
+      "successful": 60,
+      "total": 60,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "clients": 25,
+      "repeats": 3,
+      "throughput_rps": 104.01,
+      "p50_ms": 213.15,
+      "p95_ms": 266.29,
+      "p99_ms": 280.98,
+      "successful": 150,
+      "total": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "clients": 50,
+      "repeats": 3,
+      "throughput_rps": 144.67,
+      "p50_ms": 284.26,
+      "p95_ms": 408.87,
+      "p99_ms": 431.68,
+      "successful": 300,
+      "total": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "D",
+      "clients": 100,
+      "repeats": 3,
+      "throughput_rps": 168.07,
+      "p50_ms": 440.36,
+      "p95_ms": 735.39,
+      "p99_ms": 798.12,
+      "successful": 600,
+      "total": 600,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "clients": 1,
+      "repeats": 3,
+      "throughput_rps": 17.64,
+      "p50_ms": 80.76,
+      "p95_ms": 93.99,
+      "p99_ms": 93.99,
+      "successful": 15,
+      "total": 15,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "clients": 10,
+      "repeats": 3,
+      "throughput_rps": 77.28,
+      "p50_ms": 56.38,
+      "p95_ms": 177.93,
+      "p99_ms": 201.72,
+      "successful": 150,
+      "total": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "clients": 25,
+      "repeats": 3,
+      "throughput_rps": 164.68,
+      "p50_ms": 74.6,
+      "p95_ms": 217.81,
+      "p99_ms": 254.64,
+      "successful": 375,
+      "total": 375,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "clients": 50,
+      "repeats": 3,
+      "throughput_rps": 189.63,
+      "p50_ms": 137.5,
+      "p95_ms": 445.77,
+      "p99_ms": 489.64,
+      "successful": 750,
+      "total": 750,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "E",
+      "clients": 100,
+      "repeats": 3,
+      "throughput_rps": 199.06,
+      "p50_ms": 170.58,
+      "p95_ms": 982.2,
+      "p99_ms": 1034.22,
+      "successful": 1500,
+      "total": 1500,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "clients": 1,
+      "repeats": 3,
+      "throughput_rps": 1.89,
+      "p50_ms": 42.62,
+      "p95_ms": 2016.03,
+      "p99_ms": 2016.03,
+      "successful": 5,
+      "total": 12,
+      "failed": 2,
+      "rejected": 0,
+      "timeouts": 3,
+      "cancellations": 2
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "clients": 10,
+      "repeats": 3,
+      "throughput_rps": 12.58,
+      "p50_ms": 42.96,
+      "p95_ms": 2020.81,
+      "p99_ms": 2064.26,
+      "successful": 57,
+      "total": 120,
+      "failed": 26,
+      "rejected": 0,
+      "timeouts": 18,
+      "cancellations": 19
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "clients": 25,
+      "repeats": 3,
+      "throughput_rps": 24.05,
+      "p50_ms": 53.95,
+      "p95_ms": 2021.16,
+      "p99_ms": 2052.65,
+      "successful": 152,
+      "total": 300,
+      "failed": 63,
+      "rejected": 0,
+      "timeouts": 37,
+      "cancellations": 48
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "clients": 50,
+      "repeats": 3,
+      "throughput_rps": 41.88,
+      "p50_ms": 90.14,
+      "p95_ms": 2041.33,
+      "p99_ms": 2103.91,
+      "successful": 288,
+      "total": 600,
+      "failed": 127,
+      "rejected": 0,
+      "timeouts": 71,
+      "cancellations": 114
+    },
+    {
+      "server": "threaded",
+      "scenario": "F",
+      "clients": 100,
+      "repeats": 3,
+      "throughput_rps": 78.95,
+      "p50_ms": 154.26,
+      "p95_ms": 2080.84,
+      "p99_ms": 2228.02,
+      "successful": 599,
+      "total": 1200,
+      "failed": 254,
+      "rejected": 0,
+      "timeouts": 130,
+      "cancellations": 217
+    },
+    {
+      "server": "async",
+      "scenario": "A",
+      "clients": 1,
+      "repeats": 3,
+      "throughput_rps": 31.85,
+      "p50_ms": 31.24,
+      "p95_ms": 33.45,
+      "p99_ms": 38.7,
+      "successful": 120,
+      "total": 120,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "clients": 1,
+      "repeats": 3,
+      "throughput_rps": 30.62,
+      "p50_ms": 30.99,
+      "p95_ms": 39.57,
+      "p99_ms": 39.57,
+      "successful": 18,
+      "total": 18,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "clients": 10,
+      "repeats": 3,
+      "throughput_rps": 238.79,
+      "p50_ms": 40.1,
+      "p95_ms": 53.69,
+      "p99_ms": 55.58,
+      "successful": 180,
+      "total": 180,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "clients": 25,
+      "repeats": 3,
+      "throughput_rps": 423.19,
+      "p50_ms": 49.07,
+      "p95_ms": 79.59,
+      "p99_ms": 88.69,
+      "successful": 450,
+      "total": 450,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "clients": 50,
+      "repeats": 3,
+      "throughput_rps": 599.43,
+      "p50_ms": 69.48,
+      "p95_ms": 120.09,
+      "p99_ms": 138.52,
+      "successful": 900,
+      "total": 900,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "B",
+      "clients": 100,
+      "repeats": 3,
+      "throughput_rps": 1136.0,
+      "p50_ms": 68.02,
+      "p95_ms": 134.68,
+      "p99_ms": 143.47,
+      "successful": 1800,
+      "total": 1800,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "clients": 1,
+      "repeats": 3,
+      "throughput_rps": 37.65,
+      "p50_ms": 27.45,
+      "p95_ms": 28.42,
+      "p99_ms": 28.42,
+      "successful": 9,
+      "total": 9,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "clients": 10,
+      "repeats": 3,
+      "throughput_rps": 134.62,
+      "p50_ms": 61.26,
+      "p95_ms": 88.77,
+      "p99_ms": 92.24,
+      "successful": 90,
+      "total": 90,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "clients": 25,
+      "repeats": 3,
+      "throughput_rps": 60.2,
+      "p50_ms": 376.51,
+      "p95_ms": 463.14,
+      "p99_ms": 480.62,
+      "successful": 225,
+      "total": 225,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "clients": 50,
+      "repeats": 3,
+      "throughput_rps": 55.87,
+      "p50_ms": 817.57,
+      "p95_ms": 989.54,
+      "p99_ms": 1031.11,
+      "successful": 450,
+      "total": 450,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "C",
+      "clients": 100,
+      "repeats": 3,
+      "throughput_rps": 50.91,
+      "p50_ms": 1716.47,
+      "p95_ms": 2222.4,
+      "p99_ms": 2278.73,
+      "successful": 900,
+      "total": 900,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "clients": 1,
+      "repeats": 3,
+      "throughput_rps": 6.2,
+      "p50_ms": 157.7,
+      "p95_ms": 164.04,
+      "p99_ms": 164.04,
+      "successful": 6,
+      "total": 6,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "clients": 10,
+      "repeats": 3,
+      "throughput_rps": 53.05,
+      "p50_ms": 179.8,
+      "p95_ms": 194.31,
+      "p99_ms": 195.55,
+      "successful": 60,
+      "total": 60,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "clients": 25,
+      "repeats": 3,
+      "throughput_rps": 113.56,
+      "p50_ms": 196.82,
+      "p95_ms": 231.96,
+      "p99_ms": 235.16,
+      "successful": 150,
+      "total": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "clients": 50,
+      "repeats": 3,
+      "throughput_rps": 164.55,
+      "p50_ms": 267.52,
+      "p95_ms": 318.33,
+      "p99_ms": 333.85,
+      "successful": 300,
+      "total": 300,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "D",
+      "clients": 100,
+      "repeats": 3,
+      "throughput_rps": 171.89,
+      "p50_ms": 505.56,
+      "p95_ms": 698.73,
+      "p99_ms": 728.19,
+      "successful": 600,
+      "total": 600,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "clients": 1,
+      "repeats": 3,
+      "throughput_rps": 17.01,
+      "p50_ms": 81.14,
+      "p95_ms": 100.2,
+      "p99_ms": 100.2,
+      "successful": 15,
+      "total": 15,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "clients": 10,
+      "repeats": 3,
+      "throughput_rps": 85.25,
+      "p50_ms": 54.94,
+      "p95_ms": 172.07,
+      "p99_ms": 188.17,
+      "successful": 150,
+      "total": 150,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "clients": 25,
+      "repeats": 3,
+      "throughput_rps": 157.77,
+      "p50_ms": 77.32,
+      "p95_ms": 211.19,
+      "p99_ms": 263.3,
+      "successful": 375,
+      "total": 375,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "clients": 50,
+      "repeats": 3,
+      "throughput_rps": 190.26,
+      "p50_ms": 161.25,
+      "p95_ms": 429.22,
+      "p99_ms": 480.87,
+      "successful": 750,
+      "total": 750,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "E",
+      "clients": 100,
+      "repeats": 3,
+      "throughput_rps": 193.95,
+      "p50_ms": 183.8,
+      "p95_ms": 911.14,
+      "p99_ms": 1000.48,
+      "successful": 1500,
+      "total": 1500,
+      "failed": 0,
+      "rejected": 0,
+      "timeouts": 0,
+      "cancellations": 0
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "clients": 1,
+      "repeats": 3,
+      "throughput_rps": 1.89,
+      "p50_ms": 44.13,
+      "p95_ms": 2011.73,
+      "p99_ms": 2011.73,
+      "successful": 5,
+      "total": 12,
+      "failed": 2,
+      "rejected": 0,
+      "timeouts": 3,
+      "cancellations": 2
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "clients": 10,
+      "repeats": 3,
+      "throughput_rps": 12.73,
+      "p50_ms": 35.49,
+      "p95_ms": 2014.41,
+      "p99_ms": 2033.74,
+      "successful": 57,
+      "total": 120,
+      "failed": 26,
+      "rejected": 0,
+      "timeouts": 18,
+      "cancellations": 19
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "clients": 25,
+      "repeats": 3,
+      "throughput_rps": 24.15,
+      "p50_ms": 48.66,
+      "p95_ms": 2010.75,
+      "p99_ms": 2046.18,
+      "successful": 152,
+      "total": 300,
+      "failed": 63,
+      "rejected": 0,
+      "timeouts": 37,
+      "cancellations": 48
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "clients": 50,
+      "repeats": 3,
+      "throughput_rps": 42.04,
+      "p50_ms": 72.07,
+      "p95_ms": 2024.56,
+      "p99_ms": 2094.94,
+      "successful": 288,
+      "total": 600,
+      "failed": 127,
+      "rejected": 0,
+      "timeouts": 71,
+      "cancellations": 114
+    },
+    {
+      "server": "async",
+      "scenario": "F",
+      "clients": 100,
+      "repeats": 3,
+      "throughput_rps": 80.32,
+      "p50_ms": 124.01,
+      "p95_ms": 2049.08,
+      "p99_ms": 2174.6,
+      "successful": 599,
+      "total": 1200,
+      "failed": 254,
+      "rejected": 0,
+      "timeouts": 130,
+      "cancellations": 217
+    }
+  ]
+}

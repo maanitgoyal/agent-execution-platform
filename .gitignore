@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+.venv-*/
+venv/
+.env
+.env.*
+!.env.example
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Local test output from benchmark and scratch runs
+out*.txt
+err*.txt
+four-seq.txt
+four-calls.jsonl
+one-call.jsonl
+
+# LaTeX build files (keep report.tex)
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Submission archives and scratch scripts
+*.tar
+assign.tar
+_checklist.py
+_phase*.py
+
+# Keep measured results under bench/results/. Ignore only leftover files
+# matching this older pattern at bench/ itself.
+bench/results*.json

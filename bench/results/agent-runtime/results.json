@@ -1,0 +1,583 @@
+{
+  "recorded_at": "2026-12-23T21:07:07+1100",
+  "mode": "scripted",
+  "scripted_cases": [
+    {
+      "name": "single_tool",
+      "copies": 1,
+      "wall_seconds": 0.0047,
+      "success_rate": 1.0,
+      "tasks": [
+        {
+          "end_to_end_seconds": 0.0041,
+          "model_seconds": 0.0008,
+          "tool_seconds": 0.0014,
+          "queue_seconds": 0.0003,
+          "tool_calls": 1,
+          "iterations": 2,
+          "tokens": 30,
+          "status": "completed",
+          "overlap": {
+            "windows": [
+              [
+                "c1",
+                "dataset_maximum",
+                0.0018,
+                0.0032
+              ]
+            ],
+            "overlapping_pairs": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "three_independent",
+      "copies": 1,
+      "wall_seconds": 0.2128,
+      "success_rate": 1.0,
+      "tasks": [
+        {
+          "end_to_end_seconds": 0.2125,
+          "model_seconds": 0.0003,
+          "tool_seconds": 0.2214,
+          "queue_seconds": 0.0071,
+          "tool_calls": 3,
+          "iterations": 2,
+          "tokens": 30,
+          "status": "completed",
+          "overlap": {
+            "windows": [
+              [
+                "a",
+                "dataset_maximum",
+                0.0012,
+                0.0072
+              ],
+              [
+                "b",
+                "dataset_average",
+                0.0015,
+                0.0073
+              ],
+              [
+                "c",
+                "check_database",
+                0.0018,
+                0.2115
+              ]
+            ],
+            "overlapping_pairs": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "three_sequential",
+      "copies": 1,
+      "wall_seconds": 0.0087,
+      "success_rate": 1.0,
+      "tasks": [
+        {
+          "end_to_end_seconds": 0.0084,
+          "model_seconds": 0.0008,
+          "tool_seconds": 0.0044,
+          "queue_seconds": 0.0007,
+          "tool_calls": 3,
+          "iterations": 4,
+          "tokens": 60,
+          "status": "completed",
+          "overlap": {
+            "windows": [
+              [
+                "read",
+                "read_document",
+                0.0008,
+                0.0016
+              ],
+              [
+                "count",
+                "analyse_text",
+                0.0025,
+                0.0039
+              ],
+              [
+                "max",
+                "dataset_maximum",
+                0.0049,
+                0.0071
+              ]
+            ],
+            "overlapping_pairs": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "copies": 1,
+      "wall_seconds": 0.0067,
+      "success_rate": 1.0,
+      "tasks": [
+        {
+          "end_to_end_seconds": 0.0064,
+          "model_seconds": 0.0004,
+          "tool_seconds": 0.0055,
+          "queue_seconds": 0.0027,
+          "tool_calls": 3,
+          "iterations": 2,
+          "tokens": 30,
+          "status": "completed",
+          "overlap": {
+            "windows": [
+              [
+                "read",
+                "read_document",
+                0.0008,
+                0.0037
+              ],
+              [
+                "max",
+                "dataset_maximum",
+                0.0025,
+                0.0037
+              ],
+              [
+                "count",
+                "analyse_text",
+                0.0038,
+                0.0053
+              ]
+            ],
+            "overlapping_pairs": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "five_tasks",
+      "copies": 5,
+      "wall_seconds": 0.0149,
+      "success_rate": 1.0,
+      "tasks": [
+        {
+          "end_to_end_seconds": 0.0084,
+          "model_seconds": 0.0003,
+          "tool_seconds": 0.0021,
+          "queue_seconds": 0.0008,
+          "tool_calls": 1,
+          "iterations": 2,
+          "tokens": 30,
+          "status": "completed",
+          "overlap": {
+            "windows": [
+              [
+                "c1",
+                "dataset_maximum",
+                0.0042,
+                0.0064
+              ]
+            ],
+            "overlapping_pairs": 0
+          }
+        },
+        {
+          "end_to_end_seconds": 0.0005,
+          "model_seconds": 0.0001,
+          "tool_seconds": 0,
+          "queue_seconds": 0,
+          "tool_calls": 0,
+          "iterations": 1,
+          "tokens": 15,
+          "status": "completed",
+          "overlap": {
+            "windows": [],
+            "overlapping_pairs": 0
+          }
+        },
+        {
+          "end_to_end_seconds": 0.0132,
+          "model_seconds": 0.0012,
+          "tool_seconds": 0.0035,
+          "queue_seconds": 0.0012,
+          "tool_calls": 3,
+          "iterations": 4,
+          "tokens": 60,
+          "status": "completed",
+          "overlap": {
+            "windows": [
+              [
+                "c1",
+                "dataset_maximum",
+                0.0045,
+                0.0064
+              ],
+              [
+                "c1",
+                "dataset_maximum",
+                0.0103,
+                0.0112
+              ],
+              [
+                "c1",
+                "dataset_maximum",
+                0.0123,
+                0.0131
+              ]
+            ],
+            "overlapping_pairs": 0
+          }
+        },
+        {
+          "end_to_end_seconds": 0.0007,
+          "model_seconds": 0.0001,
+          "tool_seconds": 0,
+          "queue_seconds": 0,
+          "tool_calls": 0,
+          "iterations": 1,
+          "tokens": 15,
+          "status": "completed",
+          "overlap": {
+            "windows": [],
+            "overlapping_pairs": 0
+          }
+        },
+        {
+          "end_to_end_seconds": 0.0068,
+          "model_seconds": 0.0003,
+          "tool_seconds": 0.0017,
+          "queue_seconds": 0.0004,
+          "tool_calls": 1,
+          "iterations": 2,
+          "tokens": 30,
+          "status": "completed",
+          "overlap": {
+            "windows": [
+              [
+                "c1",
+                "dataset_maximum",
+                0.0047,
+                0.0065
+              ]
+            ],
+            "overlapping_pairs": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ten_tasks",
+      "copies": 10,
+      "wall_seconds": 0.0339,
+      "success_rate": 1.0,
+      "tasks": [
+        {
+          "end_to_end_seconds": 0.0233,
+          "model_seconds": 0.0004,
+          "tool_seconds": 0.0076,
+          "queue_seconds": 0.003,
+          "tool_calls": 2,
+          "iterations": 3,
+          "tokens": 45,
+          "status": "completed",
+          "overlap": {
+            "windows": [
+              [
+                "c1",
+                "dataset_maximum",
+                0.0053,
+                0.0103
+              ],
+              [
+                "c1",
+                "dataset_maximum",
+                0.0199,
+                0.0227
+              ]
+            ],
+            "overlapping_pairs": 0
+          }
+        },
+        {
+          "end_to_end_seconds": 0.0005,
+          "model_seconds": 0.0001,
+          "tool_seconds": 0,
+          "queue_seconds": 0,
+          "tool_calls": 0,
+          "iterations": 1,
+          "tokens": 15,
+          "status": "completed",
+          "overlap": {
+            "windows": [],
+            "overlapping_pairs": 0
+          }
+        },
+        {
+          "end_to_end_seconds": 0.0151,
+          "model_seconds": 0.0034,
+          "tool_seconds": 0.0046,
+          "queue_seconds": 0.0009,
+          "tool_calls": 1,
+          "iterations": 2,
+          "tokens": 30,
+          "status": "completed",
+          "overlap": {
+            "windows": [
+              [
+                "c1",
+                "dataset_maximum",
+                0.0057,
+                0.0103
+              ]
+            ],
+            "overlapping_pairs": 0
+          }
+        },
+        {
+          "end_to_end_seconds": 0.0005,
+          "model_seconds": 0.0001,
+          "tool_seconds": 0,
+          "queue_seconds": 0,
+          "tool_calls": 0,
+          "iterations": 1,
+          "tokens": 15,
+          "status": "completed",
+          "overlap": {
+            "windows": [],
+            "overlapping_pairs": 0
+          }
+        },
+        {
+          "end_to_end_seconds": 0.0314,
+          "model_seconds": 0.0011,
+          "tool_seconds": 0.0082,
+          "queue_seconds": 0.0028,
+          "tool_calls": 4,
+          "iterations": 5,
+          "tokens": 75,
+          "status": "completed",
+          "overlap": {
+            "windows": [
+              [
+                "c1",
+                "dataset_maximum",
+                0.0062,
+                0.0103
+              ],
+              [
+                "c1",
+                "dataset_maximum",
+                0.0202,
+                0.0226
+              ],
+              [
+                "c1",
+                "dataset_maximum",
+                0.0296,
+                0.0307
+              ],
+              [
+                "c1",
+                "dataset_maximum",
+                0.032,
+                0.0327
+              ]
+            ],
+            "overlapping_pairs": 0
+          }
+        },
+        {
+          "end_to_end_seconds": 0.0005,
+          "model_seconds": 0.0001,
+          "tool_seconds": 0,
+          "queue_seconds": 0,
+          "tool_calls": 0,
+          "iterations": 1,
+          "tokens": 15,
+          "status": "completed",
+          "overlap": {
+            "windows": [],
+            "overlapping_pairs": 0
+          }
+        },
+        {
+          "end_to_end_seconds": 0.0163,
+          "model_seconds": 0.0003,
+          "tool_seconds": 0.0039,
+          "queue_seconds": 0.0006,
+          "tool_calls": 1,
+          "iterations": 2,
+          "tokens": 30,
+          "status": "completed",
+          "overlap": {
+            "windows": [
+              [
+                "c1",
+                "dataset_maximum",
+                0.0064,
+                0.0104
+              ]
+            ],
+            "overlapping_pairs": 0
+          }
+        },
+        {
+          "end_to_end_seconds": 0.0004,
+          "model_seconds": 0.0001,
+          "tool_seconds": 0,
+          "queue_seconds": 0,
+          "tool_calls": 0,
+          "iterations": 1,
+          "tokens": 15,
+          "status": "completed",
+          "overlap": {
+            "windows": [],
+            "overlapping_pairs": 0
+          }
+        },
+        {
+          "end_to_end_seconds": 0.0253,
+          "model_seconds": 0.0009,
+          "tool_seconds": 0.0145,
+          "queue_seconds": 0.0035,
+          "tool_calls": 2,
+          "iterations": 3,
+          "tokens": 45,
+          "status": "completed",
+          "overlap": {
+            "windows": [
+              [
+                "c1",
+                "dataset_maximum",
+                0.0066,
+                0.0197
+              ],
+              [
+                "c1",
+                "dataset_maximum",
+                0.0212,
+                0.0226
+              ]
+            ],
+            "overlapping_pairs": 0
+          }
+        },
+        {
+          "end_to_end_seconds": 0.0005,
+          "model_seconds": 0.0001,
+          "tool_seconds": 0,
+          "queue_seconds": 0,
+          "tool_calls": 0,
+          "iterations": 1,
+          "tokens": 15,
+          "status": "completed",
+          "overlap": {
+            "windows": [],
+            "overlapping_pairs": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "failure_recovery",
+      "copies": 1,
+      "wall_seconds": 0.004,
+      "success_rate": 1.0,
+      "tasks": [
+        {
+          "end_to_end_seconds": 0.0039,
+          "model_seconds": 0.0004,
+          "tool_seconds": 0.0014,
+          "queue_seconds": 0.0004,
+          "tool_calls": 2,
+          "iterations": 3,
+          "tokens": 45,
+          "status": "completed",
+          "overlap": {
+            "windows": [
+              [
+                "c1",
+                "read_document",
+                0.0007,
+                0.0015
+              ],
+              [
+                "c2",
+                "read_document",
+                0.0022,
+                0.0029
+              ]
+            ],
+            "overlapping_pairs": 0
+          }
+        }
+      ]
+    }
+  ],
+  "parallelism": {
+    "sequential_seconds": 0.8179,
+    "parallel_seconds": 0.4154,
+    "dependent_seconds": 0.0054,
+    "sequential_overlap": {
+      "windows": [
+        [
+          "c1",
+          "check_database",
+          0.0012,
+          0.409
+        ],
+        [
+          "c2",
+          "check_database",
+          0.41,
+          0.8167
+        ]
+      ],
+      "overlapping_pairs": 0
+    },
+    "parallel_overlap": {
+      "windows": [
+        [
+          "c1",
+          "check_database",
+          0.0014,
+          0.4145
+        ],
+        [
+          "c2",
+          "check_database",
+          0.0019,
+          0.4146
+        ]
+      ],
+      "overlapping_pairs": 1
+    },
+    "dependent_order": [
+      [
+        "tool_started",
+        "read_document",
+        null,
+        0.0012
+      ],
+      [
+        "tool_completed",
+        "read_document",
+        "success",
+        0.0027
+      ],
+      [
+        "tool_started",
+        "analyse_text",
+        null,
+        0.0028
+      ],
+      [
+        "tool_completed",
+        "analyse_text",
+        "success",
+        0.0045
+      ]
+    ],
+    "measured_speedup": 1.969
+  }
+}
